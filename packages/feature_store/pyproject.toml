@@ -1,0 +1,21 @@
+[project]
+name = "feature-store"
+version = "0.1.0"
+description = "Ghost demand detection, lag features, BD calendar"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "core",
+    "numpy>=2.4.6",
+    "pandas>=3.0.3",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+]
+
+[project.scripts]
+feature-store = "feature_store.main:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+

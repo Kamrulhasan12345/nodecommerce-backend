@@ -1,0 +1,99 @@
+{
+  "title": "Pipeline Health",
+  "uid": "pipeline_health",
+  "version": 1,
+  "timezone": "browser",
+  "panels": [
+    {
+      "title": "Job Duration (p99)",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 4, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(pipeline_job_duration_seconds_bucket[5m])) by (le, job_name))"
+        }
+      ]
+    },
+    {
+      "title": "Job Success Rate",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 4, "x": 4, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(pipeline_job_success_total[1h])) / (sum(rate(pipeline_job_success_total[1h])) + sum(rate(pipeline_job_failure_total[1h])))"
+        }
+      ]
+    },
+    {
+      "title": "ACO Queue Depth by Priority",
+      "type": "bargauge",
+      "gridPos": { "h": 8, "w": 4, "x": 8, "y": 0 },
+      "targets": [
+        {
+          "expr": "aco_queue_depth"
+        }
+      ]
+    },
+    {
+      "title": "ACO Acceptance Rate",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 4, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "aco_acceptance_rate"
+        }
+      ]
+    },
+    {
+      "title": "HITL Queue Depth",
+      "type": "graph",
+      "gridPos": { "h": 8, "w": 4, "x": 16, "y": 0 },
+      "targets": [
+        {
+          "expr": "hitl_queue_depth"
+        }
+      ]
+    },
+    {
+      "title": "Stuck Fulfillment Items",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 4, "x": 20, "y": 0 },
+      "targets": [
+        {
+          "expr": "aco_stuck_items"
+        }
+      ]
+    },
+    {
+      "title": "Agent Run Duration",
+      "type": "heatmap",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "rate(agent_run_duration_seconds_bucket[5m])",
+          "format": "heatmap"
+        }
+      ]
+    },
+    {
+      "title": "Cache Hit Ratio",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 4, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "cache_hit_ratio"
+        }
+      ]
+    },
+    {
+      "title": "DB Connection Pool",
+      "type": "graph",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "targets": [
+        {
+          "expr": "db_connection_pool_size"
+        }
+      ]
+    }
+  ]
+}

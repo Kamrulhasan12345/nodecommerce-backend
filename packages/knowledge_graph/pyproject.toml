@@ -1,0 +1,14 @@
+[project]
+name = "knowledge-graph"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = ["core"]
+
+[project.scripts]
+knowledge-graph = "knowledge_graph:main"
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"

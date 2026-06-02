@@ -1,0 +1,15 @@
+[project]
+name = "aco"
+version = "0.1.0"
+description = "Ant Colony Optimisation matchmaking engine"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "core",
+    "numpy>=1.26",
+    "structlog>=24.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

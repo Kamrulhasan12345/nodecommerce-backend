@@ -1,0 +1,53 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Build artifacts
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+*.tar.gz
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.vs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment secrets
+.env
+
+# Cache directories
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+
+# MLflow
+mlflow.db
+mlruns/
+
+# Logs
+*.log
+
+# Docker data volumes
+docker-data/
+
+# Session / agent artifacts
+session-*.md

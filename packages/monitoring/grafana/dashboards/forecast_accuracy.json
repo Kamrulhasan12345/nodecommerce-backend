@@ -1,0 +1,64 @@
+{
+  "title": "Forecast Accuracy",
+  "uid": "forecast_accuracy",
+  "version": 1,
+  "timezone": "browser",
+  "panels": [
+    {
+      "title": "MAPE by District",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "forecast_mape",
+          "format": "table",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "title": "WAPE by District",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "forecast_wape",
+          "format": "table",
+          "instant": true
+        }
+      ]
+    },
+    {
+      "title": "Forecast Coverage %",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "avg(forecast_coverage_pct)"
+        }
+      ]
+    },
+    {
+      "title": "Forecast Count by Horizon",
+      "type": "bargauge",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum by(horizon) (forecast_count)"
+        }
+      ]
+    },
+    {
+      "title": "Pipeline Job Last Success",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "targets": [
+        {
+          "expr": "pipeline_job_last_success_timestamp",
+          "format": "table",
+          "instant": true
+        }
+      ]
+    }
+  ]
+}

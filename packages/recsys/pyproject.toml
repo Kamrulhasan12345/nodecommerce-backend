@@ -1,0 +1,21 @@
+[project]
+name = "recsys"
+version = "0.1.0"
+description = "LightFM node-product affinity model"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "core",
+    "feature_store",
+    "lightfm-next>=1.19.0",
+    "numpy>=2.4.6",
+    "pandas>=3.0.3",
+    "scipy>=1.17.1",
+]
+
+[project.scripts]
+recsys = "recsys.main:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,25 @@
+[project]
+name = "api"
+version = "0.1.0"
+description = "FastAPI service (forecasts, inventory, signals, HITL)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "core",
+    "agents",
+    "router",
+    "aco",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.7",
+    "structlog>=24.0",
+    "prometheus-client>=0.20",
+]
+
+[project.scripts]
+api = "api.main:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+

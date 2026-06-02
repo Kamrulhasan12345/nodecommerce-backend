@@ -1,0 +1,19 @@
+[project]
+name = "monitoring"
+version = "0.1.0"
+description = "Prometheus metrics, Great Expectations suites, Evidently drift detection"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "core",
+    "prometheus-client>=0.20",
+    "great-expectations>=0.18",
+    "evidently>=0.4",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

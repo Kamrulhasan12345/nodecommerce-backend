@@ -1,0 +1,95 @@
+groups:
+  - name: pipeline_health
+    interval: 30s
+    rules:
+      - alert: StalePipelineJob
+        expr: time() - pipeline_job_last_success_timestamp > 86400
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Pipeline job {{ $labels.job_name }} has not succeeded in 24h"
+
+      - alert: HighPipelineFailureRate
+        expr: rate(pipeline_job_failure_total[1h]) / (rate(pipeline_job_success_total[1h]) + rate(pipeline_job_failure_total[1h])) > 0.2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Pipeline job {{ $labels.job_name }} failure rate > 20% in last hour"
+
+  - name: forecast_accuracy
+    interval: 1m
+    rules:
+      - alert: HighForecastMAPE
+        expr: forecast_mape > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Forecast MAPE > 50% for district {{ $labels.district_id }}"
+
+      - alert: CriticalForecastMAPE
+        expr: forecast_mape > 0.8
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Forecast MAPE > 80% for district {{ $labels.district_id }}"
+
+      - alert: LowForecastCoverage
+        expr: forecast_coverage_pct < 50
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Forecast coverage < 50% for district {{ $labels.district_id }}"
+
+  - name: aco_health
+    interval: 30s
+    rules:
+      - alert: DeepACOQueue
+        expr: aco_queue_depth{priority="critical"} > 50
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Critical ACO queue depth > 50"
+
+      - alert: LowACOAcceptance
+        expr: aco_acceptance_rate < 0.3
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ACO acceptance rate < 30%"
+
+      - alert: StuckFulfillmentItems
+        expr: aco_stuck_items > 10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "More than 10 items stuck in fulfillment queue beyond SLA"
+
+  - name: hitl_health
+    interval: 30s
+    rules:
+      - alert: DeepHITLQueue
+        expr: hitl_queue_depth > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "HITL queue depth > 20, needs human review"
+
+  - name: data_quality
+    interval: 5m
+    rules:
+      - alert: LowCacheHitRatio
+        expr: cache_hit_ratio < 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis cache hit ratio below 50%"

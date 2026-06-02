@@ -1,0 +1,18 @@
+[project]
+name = "migrations"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "core",
+  "alembic>=1.18.4",
+  "psycopg2-binary>=2.9.12",
+]
+
+[project.scripts]
+migrations = "migrations:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
