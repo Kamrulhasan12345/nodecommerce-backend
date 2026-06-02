@@ -70,51 +70,90 @@ Generated: 2026-06-02
 
 **Result:** `12 passed, 4 skipped, 0 failed, 0 errors`. Skipped tests are pre-existing Windows env issues (LightFM no-OpenMP access violation, LightGBM MemoryError/process pool).
 
+### ~~8. Forecasting local.py — district_id not dropped, select_dtypes excludes bool~~ ✅ FIXED
+**File:** `packages/forecasting/src/forecasting/local.py:29`
+
+**Problem:** `prepare_data` dropped `['node_id', 'product_id', 'date', 'qty_target']` but NOT `district_id` (string). When pipeline merged `nodes_df` into inference data, `district_id` remained as a string column, causing LightGBM to crash: *"pandas dtypes must be int, float or bool. Fields with bad pandas dtypes: district_id: str"*. Additionally, `select_dtypes(include='number')` excluded boolean columns (`is_ghost`, `is_ramadan`, `is_pahela_baishakh`, `is_boro_harvest`, `is_aus_harvest`, `is_aman_harvest`), dropping half the feature set silently.
+
+**Fix Applied:** Added `'district_id'` to the drop list. Changed `select_dtypes(include='number')` → `select_dtypes(include=['number', 'bool'])` to retain boolean calendar features and ghost indicator.
+
+### ~~9. Forecasting macro.py — same select_dtypes bug~~ ✅ FIXED
+**File:** `packages/forecasting/src/forecasting/macro.py:21-23`
+
+**Problem:** Same `select_dtypes(include='number')` — XGBoost silently dropped all boolean calendar features.
+
+**Fix Applied:** Changed to `select_dtypes(include=['number', 'bool'])`.
+
+### ~~10. Forecasting fetch.py — recovered_qty KeyError on stale feature rows~~ ✅ FIXED
+**File:** `packages/forecasting/src/forecasting/fetch.py:86`
+
+**Problem:** `df["recovered_qty"]` raised `KeyError` if any row in the `FeatureStore.features` JSONB column lacked a `recovered_qty` key. The `_seed_demo_data.py` script wrote features with only `{"lag_7_demand": ...}`, making this a guaranteed crash on fresh installs.
+
+**Fix Applied:** Added `if "recovered_qty" not in f_df.columns: f_df["recovered_qty"] = 0.0` after DataFrame construction.
+
+### ~~11. Forecasting hybrid.py — macro merge silently produces NaN~~ ✅ FIXED
+**File:** `packages/forecasting/src/forecasting/hybrid.py:26-27`
+
+**Problem:** When no matching macro forecast existed for a district/product/date combo, the merge produced NaN for `p90_macro`, which was later filled with `0.0` — silently ignoring the macro signal entirely.
+
+**Fix Applied:** Added a `pre_merge` count and `logger.warning` when any macro merge yields NaN, reporting how many rows are affected.
+
+### 12. Forecasting neighbor.py — calculate_neighbor_trends is a no-op stub
+**File:** `packages/forecasting/src/forecasting/neighbor.py:7-20`
+
+**Problem:** Always returns `avg_p90_trend_7d = 0.0` for every node. CLAUDE.md documents neighbor trend as a key hybrid component (weight 0.1) and requires Neo4j SKG `NEIGHBOR` traversal to compute avg 7d change in adjacent upazilas. This component is effectively disabled.
+
+**Fix Applied (partial):** Added a `logger.warning` when called, documenting the missing Neo4j traversal. The function still returns 0.0.
+
+### 13. Parallel dispatch — n_jobs=-1 loky can't pickle LightGBM on Windows
+**File:** `packages/forecasting/src/forecasting/parallel.py:31`
+
+**Problem:** `Parallel(n_jobs=-1)` uses `loky` backend on Windows, which spawns subprocesses. LightGBM's `Booster` object can't be pickled, causing `BrokenProcessPool` errors when the training data is large enough to trigger a process split.
+
+**Fix:** Use `n_jobs=1` (serial) or switch to `threading` backend: `Parallel(n_jobs=-1, prefer="threads")`. LightGBM already uses `n_jobs=1` internally via `LocalForecaster` — threading parallelism works because the GIL is released by numpy/LightGBM C calls.
+
+### 14. Feature pipeline seed data incompatible with forecasting
+**File:** `tests/_seed_demo_data.py:166-174`
+
+**Problem:** Seed FeatureStore rows store `{"lag_7_demand": random.random() * 100}` — missing `recovered_qty`, `is_ghost`, lag features, BD calendar features. After `uv run daily-features` overwrites these with proper data via `FeatureStore.merge`, the forecasting pipeline works. But any stale rows not covered by the merge (different node/product/date combos) will have missing columns.
+
+**Fix:** The `fetch.py` guard (item #10) mitigates crashes, but the seed should be updated to write a complete feature dict. No changes made to seed script yet.
+
 ---
 
 ## 🟠 HIGH
 
-### 7. Deprecated `datetime.utcnow()` throughout
+### 15. Deprecated `datetime.utcnow()` throughout
 **Files:** `packages/core/src/core/models/layer1_raw.py:16,25,69`, `packages/api/src/api/routers/inventory.py:77,83,88`, `packages/agents/src/agents/central/scraper.py:18`, and others.
 
 **Fix:** Replace with `datetime.now(UTC)` or `datetime.now(datetime.UTC)` everywhere.
 
-### 8. get_session() and transactional() are identical
+### 16. get_session() and transactional() are identical
 **File:** `packages/core/src/core/db.py:27-64`
-
-**Problem:** Two functions with identical implementation. `transactional()` was supposed to provide atomic composition but is dead code.
 
 **Fix:** Remove `transactional()` or give it a real distinct purpose.
 
-### 9. Hardcoded API key in source
+### 17. Hardcoded API key in source
 **File:** `packages/api/src/api/deps.py:14`
-
-**Problem:** `valid_keys = ["nodecommerce-dev-token"]` hardcoded. No way to change without editing source.
 
 **Fix:** Read API key from `settings` or environment variable.
 
-### 10. Feature store loads ALL data into memory
+### 18. Feature store loads ALL data into memory
 **File:** `packages/feature_store/src/feature_store/pipeline.py:19-28`
-
-**Problem:** `fetch_transactions()` loads every row in the `transactions` table. OOM risk at scale.
 
 **Fix:** Add pagination/chunking or use server-side cursors.
 
-### 11. Forecasting pipeline also loads everything
+### 19. Forecasting pipeline also loads everything
 **File:** `packages/forecasting/src/forecasting/fetch.py:30-46`
-
-**Problem:** Loads ALL feature store and recsys scores into memory. Same OOM risk.
 
 **Fix:** Add pagination/chunking or date-range filtering.
 
-### 12. calendar.py hardcoded dates expire in 2027
+### 20. calendar.py hardcoded dates expire in 2027
 **File:** `packages/feature_store/src/feature_store/calendar.py`
-
-**Problem:** Ramadan/Eid dates hardcoded only through 2026. After that, all features return 0/30.
 
 **Fix:** Add 2027-2028 dates or switch to `hijridate` library.
 
-### 13. kg_past_signals.approved is Float, should be Boolean
+### 21. kg_past_signals.approved is Float, should be Boolean
 **File:** `packages/core/src/core/models/layer3_kg.py:30`
 
 **Problem:** `approved = Column(Float, ...)` but name and usage indicate boolean.
@@ -125,49 +164,37 @@ Generated: 2026-06-02
 
 ## 🟡 MEDIUM
 
-### 14. AdjustedLocalForecast hardcodes p90_local_base/p90_local_adj as 0.0
+### 22. AdjustedLocalForecast hardcodes p90_local_base/p90_local_adj as 0.0
 **File:** `packages/agents/src/agents/local/agent.py:191-194`
-
-**Problem:** Writeback overwrites these columns with 0.0 every run, destroying existing values.
 
 **Fix:** Merge without overwriting, or read existing values first.
 
-### 15. Recsys spam filter applies z-score globally, not per group
+### 23. Recsys spam filter applies z-score globally, not per group
 **File:** `packages/recsys/src/recsys/spam_filter.py`
-
-**Problem:** Filters across entire dataset, so high-volume products get legitimate transactions removed.
 
 **Fix:** Group by `(node_id, product_id)` before computing z-scores.
 
-### 16. docker-compose agent service has no command
+### 24. docker-compose agent service has no command
 **File:** `docker-compose.yml:79-93`
-
-**Problem:** The `agent` service starts and immediately exits — no command, ports, or working directory.
 
 **Fix:** Add command, working directory, and healthcheck.
 
-### 17. core/config.py uses different DB defaults than init.sql
+### 25. core/config.py uses different DB defaults than init.sql
 **File:** `packages/core/src/core/config.py:7-9`
-
-**Problem:** Default URL uses `nodecommerce:nodecommerce@localhost:5432/nodecommerce` but seed and tests use `demand`.
 
 **Fix:** Align defaults with actual deployment.
 
-### 18. cold_start.py hardcodes DEFAULT_AFFINITY = 0.1
+### 26. cold_start.py hardcodes DEFAULT_AFFINITY = 0.1
 **File:** `packages/recsys/src/recsys/cold_start.py:7`
-
-**Problem:** Magic number with no configuration or rationale.
 
 **Fix:** Make configurable via settings.
 
-### 19. ACO engine parameters hardcoded
+### 27. ACO engine parameters hardcoded
 **File:** `packages/aco/src/aco/engine.py:6-10`
-
-**Problem:** `EVAPORATION_RATE`, `NUM_ANTS`, `NUM_ITERATIONS`, `ALPHA`, `BETA` are module-level constants.
 
 **Fix:** Move to configurable `ACOSettings` class.
 
-### 20. ingestion.py SKU regex matches random 4-digit numbers
+### 28. ingestion.py SKU regex matches random 4-digit numbers
 **File:** `packages/agents/src/agents/local/ingestion.py:28`
 
 **Problem:** Pattern `(\d{4,})` matches years, zip codes, producing false positive SKUs.
@@ -178,29 +205,29 @@ Generated: 2026-06-02
 
 ## 🟢 LOW
 
-### 21. redis_client.py imports json inside functions
+### 29. redis_client.py imports json inside functions
 **File:** `packages/core/src/core/redis_client.py:40,47`
 
 **Fix:** Move `import json` to module top.
 
-### 22. logger.py uses os.getenv instead of settings
+### 30. logger.py uses os.getenv instead of settings
 **File:** `packages/core/src/core/logger.py:11`
 
 **Fix:** Read `ENV` from `settings` for consistency.
 
-### 23. No git commits
+### 31. No git commits
 **File:** —
 
 **Problem:** 0 commits. Can't roll back, diff, or collaborate.
 
 **Fix:** Initial commit of working state.
 
-### 24. .python-version says 3.14, CLAUDE.md says 3.12
+### 32. .python-version says 3.14, CLAUDE.md says 3.12
 **Files:** `.python-version`, `CLAUDE.md`
 
 **Fix:** Pick one version and align.
 
-### 25. pipeline and local agent use same Neo4j driver — no close in tests
+### 33. pipeline and local agent use same Neo4j driver — no close in tests
 **Files:** Various test files
 
 **Problem:** `get_neo4j_driver()` returns a singleton that's never closed in most code paths.

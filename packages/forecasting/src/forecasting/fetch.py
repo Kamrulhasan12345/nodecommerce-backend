@@ -55,6 +55,10 @@ async def fetch_training_data(horizon: int = 7) -> TrainingData:
 
     f_df = pd.DataFrame(f_data)
 
+    # Ensure required columns exist — stale rows may miss newer fields
+    if "recovered_qty" not in f_df.columns:
+        f_df["recovered_qty"] = 0.0
+
     r_data = [
         {
             "node_id": r.node_id,

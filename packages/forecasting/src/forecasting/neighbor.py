@@ -2,16 +2,27 @@
 from datetime import date, timedelta
 
 import pandas as pd
+import structlog
+
+logger = structlog.get_logger()
 
 
 def calculate_neighbor_trends(
     local_future: pd.DataFrame,
 ) -> pd.DataFrame:
+    if local_future.empty:
+        return pd.DataFrame(columns=["node_id", "avg_p90_trend_7d", "date"])
+
     node_ids = local_future["node_id"].unique()
-    d = (
-        local_future["date"].iloc[0]
-        if not local_future.empty
-        else date.today() + timedelta(days=7)
+    d = local_future["date"].iloc[0]
+    logger.warning(
+        "neighbor_trends.stub",
+        detail=(
+            "calculate_neighbor_trends returns 0.0 for all nodes. "
+            "Implement real Neo4j SKG NEIGHBOR traversal to compute "
+            "avg 7d change in adjacent upazilas."
+        ),
+        node_count=len(node_ids),
     )
     return pd.DataFrame({
         "node_id": node_ids,

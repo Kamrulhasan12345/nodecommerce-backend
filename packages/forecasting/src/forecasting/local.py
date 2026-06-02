@@ -26,7 +26,12 @@ class LocalForecaster:
         - is_ramadan, days_to_eid_fitr, etc.
         - affinity_score (from recsys)
         """
-        features = df.drop(columns=['node_id', 'product_id', 'date', target_col], errors='ignore')
+        features = df.drop(
+            columns=['node_id', 'product_id', 'district_id', 'date', target_col],
+            errors='ignore',
+        )
+        # Keep only numeric + bool columns — LightGBM rejects object/string types
+        features = features.select_dtypes(include=['number', 'bool'])
         target = df[target_col] if target_col in df.columns else None
         return features, target
 

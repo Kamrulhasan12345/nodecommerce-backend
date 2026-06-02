@@ -21,6 +21,7 @@ class MacroForecaster:
         features = df.drop(
             columns=['district_id', 'product_id', 'date', target_col], errors='ignore'
         )
+        features = features.select_dtypes(include=['number', 'bool'])
         target = df[target_col] if target_col in df.columns else None
         return features, target
 

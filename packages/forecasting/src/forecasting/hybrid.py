@@ -1,4 +1,7 @@
 import pandas as pd
+import structlog
+
+logger = structlog.get_logger()
 
 
 def calculate_hybrid_forecast(
@@ -23,9 +26,16 @@ def calculate_hybrid_forecast(
     df = local_df.merge(weights_df, on=['node_id', 'product_id'], how='left')
     
     # In a real run, we merge macro by matching node_id -> district_id mapping
+    pre_merge = len(df)
     df = df.merge(macro_df[['district_id', 'product_id', 'date', 'p90_macro']], 
                   on=['district_id', 'product_id', 'date'], how='left')
-                  
+    macro_missing = df['p90_macro'].isna().sum()
+    if macro_missing > 0:
+        logger.warning(
+            "hybrid.macro_missing",
+            detail=f"{macro_missing}/{pre_merge} rows had no matching macro forecast",
+        )
+
     df = df.merge(neighbor_df[['node_id', 'date', 'avg_p90_trend_7d']], 
                   on=['node_id', 'date'], how='left')
     
