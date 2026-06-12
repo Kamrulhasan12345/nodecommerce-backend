@@ -5,7 +5,14 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "core",
+    "lightgbm>=4.6.0",
+    "numpy>=2.4.6",
+    "pandas>=3.0.3",
     "python-dotenv>=1.2.2",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.1",
+    "structlog>=25.5.0",
 ]
 
 [tool.uv.workspace]
@@ -25,8 +32,6 @@ members = [
 ]
 
 [tool.uv.sources]
-# workspace packages reference each other by name
-core = { workspace = true }
 feature_store = { workspace = true }
 recsys = { workspace = true }
 migrations = { workspace = true }
@@ -38,6 +43,7 @@ aco = { workspace = true }
 api = { workspace = true }
 pipeline = { workspace = true }
 monitoring = { workspace = true }
+core = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -61,3 +67,6 @@ select = ["E", "F", "I", "UP"]
 [tool.pytest.ini_options]
 asyncio_default_fixture_loop_scope = "session"
 testpaths = ["tests"]
+markers = [
+    "integration: tests that require Docker containers and/or external APIs",
+]

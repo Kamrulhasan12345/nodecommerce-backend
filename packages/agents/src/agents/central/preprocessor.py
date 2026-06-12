@@ -30,7 +30,6 @@ def _is_relevant(item: ScrapedItem) -> bool:
 def _validate_credibility(item: ScrapedItem) -> bool:
     """Validate credibility based on source reputation rules."""
     thresholds = {
-        "bbs.gov.bd": 0.0,
         "bmd.gov.bd": 0.0,
         "dailystar.net": 0.0,
         "prothomalo.com": 0.0,

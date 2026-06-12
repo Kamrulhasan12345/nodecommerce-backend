@@ -9,6 +9,7 @@ from monitoring.drift import (
     detect_prediction_drift,
     run_drift_report,
 )
+from monitoring.health_check import run_all_health_checks
 from monitoring.metrics import (
     aco_acceptance_rate,
     aco_offers_made,
@@ -38,16 +39,14 @@ from monitoring.metrics import (
 )
 
 __all__ = [
-    # data quality
+    "run_all_health_checks",
     "run_all_suites",
     "validate_feature_store",
     "validate_demand_forecasts",
     "validate_recsys_scores",
-    # drift
     "run_drift_report",
     "detect_feature_drift",
     "detect_prediction_drift",
-    # metrics
     "pipeline_job_duration",
     "pipeline_job_success",
     "pipeline_job_failure",

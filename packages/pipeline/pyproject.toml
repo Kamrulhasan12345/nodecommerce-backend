@@ -17,11 +17,12 @@ dependencies = [
 [project.scripts]
 daily-features = "pipeline.jobs.daily_features:main"
 weekly-recsys = "pipeline.jobs.weekly_recsys:main"
-weekly-macro = "pipeline.jobs.weekly_macro_train:main"
-weekly-local = "pipeline.jobs.weekly_local_train:main"
+weekly-train = "pipeline.jobs.weekly_train:main"
 daily-infer = "pipeline.jobs.daily_inference:main"
 daily-central-agent = "pipeline.jobs.daily_central_agent:main"
-on-spike-retrigger = "pipeline.jobs.on_spike_retrigger:main"
+hourly-graphrag = "pipeline.jobs.hourly_graphrag:main"
+monitor = "pipeline.jobs.monitor:main"
+seed-data = "pipeline.jobs.seed:main"
 
 [build-system]
 requires = ["setuptools>=61"]

@@ -1,4 +1,8 @@
-"""Spike detection — z-score anomaly detection on aggregated demand signals."""
+"""Spike detection — z-score anomaly detection on aggregated demand signals.
+
+v3: spikes are written as EKG ActiveEvent nodes by central agent write_results().
+No v2 Postgres tables are involved.
+"""
 
 import statistics
 from datetime import UTC, datetime, timedelta
@@ -7,7 +11,6 @@ from typing import Any
 import structlog
 from core.db import get_session
 from core.models.layer2_forecasting import DemandForecast
-from core.models.layer5_central import CentralSpikeDetection, ForecastRetrigger
 from sqlalchemy import func, select
 
 from agents.config import agent_settings
@@ -22,12 +25,12 @@ async def detect_spikes(horizon: int = 7) -> list[dict[str, Any]]:
     async with get_session() as session:
         query = (
             select(
-                DemandForecast.node_id,
+                DemandForecast.upazila_id.label("node_id"),
                 DemandForecast.product_id,
-                func.avg(DemandForecast.p90_final).label("avg_demand"),
+                func.avg(DemandForecast.F_P90).label("avg_demand"),
             )
-            .where(DemandForecast.forecast_date >= cutoff)
-            .group_by(DemandForecast.node_id, DemandForecast.product_id)
+            .where(DemandForecast.period >= cutoff.date())
+            .group_by(DemandForecast.upazila_id, DemandForecast.product_id)
         )
         result = await session.execute(query)
         rows = result.fetchall()
@@ -63,35 +66,3 @@ async def detect_spikes(horizon: int = 7) -> list[dict[str, Any]]:
 
     logger.info("Spike detection complete", total_rows=len(rows), spikes=len(spikes))
     return spikes
-
-
-async def record_spikes(spikes: list[dict[str, Any]]) -> list[str]:
-    """Write spike detections to Postgres and create retrigger records."""
-    retrigger_ids: list[str] = []
-
-    import uuid
-
-    async with get_session() as session:
-        for spike in spikes:
-            existing = await session.get(CentralSpikeDetection, spike["event_node_id"])
-            if existing:
-                continue
-
-            session.add(CentralSpikeDetection(
-                event_node_id=spike["event_node_id"],
-                z_score=spike["z_score"],
-                threshold=spike["threshold"],
-                is_spike=True,
-            ))
-
-            retrigger_id = str(uuid.uuid4())
-            session.add(ForecastRetrigger(
-                spike_id=retrigger_id,
-                affected_nodes=[spike["node_id"]],
-                affected_products=[spike["product_id"]],
-                processed=False,
-            ))
-            retrigger_ids.append(retrigger_id)
-
-    logger.info("Spikes recorded", spike_count=len(spikes), retriggers=len(retrigger_ids))
-    return retrigger_ids

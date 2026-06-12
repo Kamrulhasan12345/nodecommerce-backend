@@ -58,8 +58,8 @@ async def get_shelf_status(node_id: str) -> dict[str, Any]:
         stock_items = inv_result.all()
 
         forecast_query = (
-            select(DemandForecast.product_id, func.avg(DemandForecast.p90_final).label("avg_demand"))
-            .where(DemandForecast.node_id == node_id)
+            select(DemandForecast.product_id, func.avg(DemandForecast.F_P90).label("avg_demand"))
+            .where(DemandForecast.upazila_id == node_id)
             .group_by(DemandForecast.product_id)
         )
         forecast_result = await session.execute(forecast_query)
@@ -100,32 +100,4 @@ async def get_competitor_price(product_id: str) -> dict[str, Any]:
     }
 
 
-async def query_macro_coverage(district_id: str, product_id: str, horizon: int = 7) -> dict[str, Any]:
-    """Check if this district+product is already covered by macro forecasts or central multipliers."""
-    async with get_session() as session:
-        from core.models.layer2_forecasting import MacroForecast
-        from core.models.layer5_central import CentralMultiplier
 
-        mf_query = select(MacroForecast).where(
-            MacroForecast.district_id == district_id,
-            MacroForecast.product_id == product_id,
-        )
-        mf_result = await session.execute(mf_query)
-        macro = mf_result.scalars().all()
-
-        cm_query = select(CentralMultiplier).where(
-            CentralMultiplier.district_id == district_id,
-            CentralMultiplier.product_id == product_id,
-            CentralMultiplier.horizon_days >= horizon,
-        )
-        cm_result = await session.execute(cm_query)
-        central = cm_result.scalars().all()
-
-    return {
-        "district_id": district_id,
-        "product_id": product_id,
-        "has_macro_forecast": len(macro) > 0,
-        "macro_forecasts": [{"date": str(m.forecast_date), "p90": m.p90_macro} for m in macro[:7]],
-        "has_central_multiplier": len(central) > 0,
-        "central_multipliers": [{"multiplier": c.multiplier, "confidence": c.confidence_tier} for c in central[:5]],
-    }

@@ -1,0 +1,2978 @@
+[
+  {
+    "name": "Bagerhat Sadar",
+    "lat": 22.666666666667,
+    "lng": 89.8,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Chitalmari",
+    "lat": 22.784722222222,
+    "lng": 89.868611111111,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Fakirhat",
+    "lat": 22.768888888889,
+    "lng": 89.701388888889,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Kachua",
+    "lat": 22.65,
+    "lng": 89.883333333333,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Mollahat",
+    "lat": 22.9417,
+    "lng": 89.7,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Mongla",
+    "lat": 22.4833,
+    "lng": 89.6083,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Morrelganj",
+    "lat": 22.45,
+    "lng": 89.8583,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Rampal",
+    "lat": 22.59,
+    "lng": 89.68,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Sarankhola",
+    "lat": 22.2917,
+    "lng": 89.7917,
+    "district": "Bagerhat"
+  },
+  {
+    "name": "Ali Kadam",
+    "lat": 21.58,
+    "lng": 92.43,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Bandarban Sadar",
+    "lat": 22.2333,
+    "lng": 92.1917,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Lama",
+    "lat": 21.775,
+    "lng": 92.2,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Naikhongchhari",
+    "lat": 21.4167,
+    "lng": 92.1833,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Rowangchhari",
+    "lat": 22.1667,
+    "lng": 92.3333,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Ruma",
+    "lat": 22.03,
+    "lng": 92.45,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Thanchi",
+    "lat": 21.64,
+    "lng": 92.55,
+    "district": "Bandarban"
+  },
+  {
+    "name": "Amtali",
+    "lat": 22.1294,
+    "lng": 90.2289,
+    "district": "Barguna"
+  },
+  {
+    "name": "Bamna",
+    "lat": 22.3014,
+    "lng": 90.1,
+    "district": "Barguna"
+  },
+  {
+    "name": "Barguna Sadar",
+    "lat": 22.1508,
+    "lng": 90.1264,
+    "district": "Barguna"
+  },
+  {
+    "name": "Betagi",
+    "lat": 22.4167,
+    "lng": 90.1681,
+    "district": "Barguna"
+  },
+  {
+    "name": "Patharghata",
+    "lat": 22.033333333333,
+    "lng": 89.966666666667,
+    "district": "Barguna"
+  },
+  {
+    "name": "Taltali",
+    "lat": 22.00146,
+    "lng": 90.00295,
+    "district": "Barguna"
+  },
+  {
+    "name": "Agailjhara",
+    "lat": 22.9667,
+    "lng": 90.15,
+    "district": "Barisal"
+  },
+  {
+    "name": "Babuganj",
+    "lat": 22.8319,
+    "lng": 90.3222,
+    "district": "Barisal"
+  },
+  {
+    "name": "Bakerganj",
+    "lat": 22.55,
+    "lng": 90.3389,
+    "district": "Barisal"
+  },
+  {
+    "name": "Banaripara",
+    "lat": 22.7819,
+    "lng": 90.1667,
+    "district": "Barisal"
+  },
+  {
+    "name": "Barisal Sadar",
+    "lat": 22.7,
+    "lng": 90.3667,
+    "district": "Barisal"
+  },
+  {
+    "name": "Gournadi",
+    "lat": 22.9736,
+    "lng": 90.2306,
+    "district": "Barisal"
+  },
+  {
+    "name": "Hizla",
+    "lat": 22.9,
+    "lng": 90.5083,
+    "district": "Barisal"
+  },
+  {
+    "name": "Mehendiganj",
+    "lat": 22.8319,
+    "lng": 90.5333,
+    "district": "Barisal"
+  },
+  {
+    "name": "Muladi",
+    "lat": 22.915,
+    "lng": 90.415,
+    "district": "Barisal"
+  },
+  {
+    "name": "Wazirpur",
+    "lat": 22.8111,
+    "lng": 90.2444,
+    "district": "Barisal"
+  },
+  {
+    "name": "Bhola Sadar",
+    "lat": 22.6903,
+    "lng": 90.6525,
+    "district": "Bhola"
+  },
+  {
+    "name": "Burhanuddin",
+    "lat": 22.5,
+    "lng": 90.7217,
+    "district": "Bhola"
+  },
+  {
+    "name": "Char Fasson",
+    "lat": 22.1847,
+    "lng": 90.7625,
+    "district": "Bhola"
+  },
+  {
+    "name": "Daulatkhan",
+    "lat": 22.6069,
+    "lng": 90.7358,
+    "district": "Bhola"
+  },
+  {
+    "name": "Lalmohan",
+    "lat": 22.3211,
+    "lng": 90.7472,
+    "district": "Bhola"
+  },
+  {
+    "name": "Manpura",
+    "lat": 22.22,
+    "lng": 90.97,
+    "district": "Bhola"
+  },
+  {
+    "name": "Tazumuddin",
+    "lat": 22.4167,
+    "lng": 90.8486,
+    "district": "Bhola"
+  },
+  {
+    "name": "Adamdighi",
+    "lat": 24.81666667,
+    "lng": 89.0,
+    "district": "Bogra"
+  },
+  {
+    "name": "Bogura Sadar",
+    "lat": 24.8417,
+    "lng": 89.375,
+    "district": "Bogra"
+  },
+  {
+    "name": "Dhunat",
+    "lat": 24.6833,
+    "lng": 89.5375,
+    "district": "Bogra"
+  },
+  {
+    "name": "Dupchanchia",
+    "lat": 24.86667,
+    "lng": 89.16667,
+    "district": "Bogra"
+  },
+  {
+    "name": "Gabtali",
+    "lat": 24.89,
+    "lng": 89.47,
+    "district": "Bogra"
+  },
+  {
+    "name": "Kahaloo",
+    "lat": 24.8167,
+    "lng": 89.2667,
+    "district": "Bogra"
+  },
+  {
+    "name": "Nandigram",
+    "lat": 24.6611,
+    "lng": 89.2333,
+    "district": "Bogra"
+  },
+  {
+    "name": "Sariakandi",
+    "lat": 24.89,
+    "lng": 89.61,
+    "district": "Bogra"
+  },
+  {
+    "name": "Shajahanpur",
+    "lat": 25.0,
+    "lng": 89.0,
+    "district": "Bogra"
+  },
+  {
+    "name": "Sherpur",
+    "lat": 24.666666666667,
+    "lng": 89.416666666667,
+    "district": "Bogra"
+  },
+  {
+    "name": "Shibganj",
+    "lat": 25.0167,
+    "lng": 89.3167,
+    "district": "Bogra"
+  },
+  {
+    "name": "Sonatala",
+    "lat": 25.02,
+    "lng": 89.49,
+    "district": "Bogra"
+  },
+  {
+    "name": "Akhaura",
+    "lat": 23.8833,
+    "lng": 91.2166,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Ashuganj",
+    "lat": 24.0366,
+    "lng": 91.005,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Bancharampur",
+    "lat": 23.7778,
+    "lng": 90.8083,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Bijoynagar",
+    "lat": 24.0211,
+    "lng": 91.2797,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Brahmanbaria Sadar",
+    "lat": 23.97,
+    "lng": 91.14,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Kasba",
+    "lat": 23.7333,
+    "lng": 91.1667,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Nabinagar",
+    "lat": 23.8833,
+    "lng": 90.9833,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Nasirnagar",
+    "lat": 24.1065,
+    "lng": 91.195,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Sarail",
+    "lat": 24.092472222222,
+    "lng": 91.119777777778,
+    "district": "Brahmanbaria"
+  },
+  {
+    "name": "Chandpur Sadar",
+    "lat": 23.24,
+    "lng": 90.66,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Faridganj",
+    "lat": 23.125,
+    "lng": 90.7486,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Haimchar",
+    "lat": 23.07,
+    "lng": 90.66,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Haziganj",
+    "lat": 23.26,
+    "lng": 90.83,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Kachua",
+    "lat": 23.35,
+    "lng": 90.8917,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Matlab Dakshin",
+    "lat": 23.35,
+    "lng": 90.7083,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Matlab Uttar",
+    "lat": 23.45,
+    "lng": 90.63,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Shahrasti",
+    "lat": 23.2222,
+    "lng": 90.95,
+    "district": "Chandpur"
+  },
+  {
+    "name": "Anwara",
+    "lat": 22.2167,
+    "lng": 91.9111,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Banshkhali",
+    "lat": 22.025,
+    "lng": 91.955,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Boalkhali",
+    "lat": 22.3778,
+    "lng": 91.9208,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Chandanaish",
+    "lat": 22.2111,
+    "lng": 92.0417,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Fatikchhari",
+    "lat": 22.683950611111,
+    "lng": 91.789284194444,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Hathazari",
+    "lat": 22.516666666667,
+    "lng": 91.8,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Karnaphuli",
+    "lat": 22.3,
+    "lng": 91.9,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Lohagara",
+    "lat": 22.0,
+    "lng": 92.13,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Mirsharai",
+    "lat": 22.7769911,
+    "lng": 91.5690098,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Patiya",
+    "lat": 22.3,
+    "lng": 91.9833,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Rangunia",
+    "lat": 22.4667,
+    "lng": 92.0833,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Raozan",
+    "lat": 22.5333,
+    "lng": 91.9333,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Sandwip",
+    "lat": 22.4833,
+    "lng": 91.4417,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Satkania",
+    "lat": 22.088333333333,
+    "lng": 92.085,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Sitakunda",
+    "lat": 22.616666666667,
+    "lng": 91.661666666667,
+    "district": "Chittagong"
+  },
+  {
+    "name": "Alamdanga",
+    "lat": 23.7583,
+    "lng": 88.95,
+    "district": "Chuadanga"
+  },
+  {
+    "name": "Chuadanga Sadar",
+    "lat": 23.6417,
+    "lng": 88.8583,
+    "district": "Chuadanga"
+  },
+  {
+    "name": "Damurhuda",
+    "lat": 23.6167,
+    "lng": 88.7833,
+    "district": "Chuadanga"
+  },
+  {
+    "name": "Jibannagar",
+    "lat": 23.4167,
+    "lng": 88.8208,
+    "district": "Chuadanga"
+  },
+  {
+    "name": "Barura",
+    "lat": 23.36,
+    "lng": 91.05,
+    "district": "Comilla"
+  },
+  {
+    "name": "Brahmanpara",
+    "lat": 23.6167,
+    "lng": 91.1083,
+    "district": "Comilla"
+  },
+  {
+    "name": "Burichong",
+    "lat": 23.55,
+    "lng": 91.126666666667,
+    "district": "Comilla"
+  },
+  {
+    "name": "Chandina",
+    "lat": 23.4833,
+    "lng": 91.0083,
+    "district": "Comilla"
+  },
+  {
+    "name": "Chouddagram",
+    "lat": 23.22,
+    "lng": 91.3,
+    "district": "Comilla"
+  },
+  {
+    "name": "Cumilla Adarsha Sadar",
+    "lat": 23.43,
+    "lng": 91.19,
+    "district": "Comilla"
+  },
+  {
+    "name": "Cumilla Sadar Dakshin",
+    "lat": 23.3667,
+    "lng": 91.2,
+    "district": "Comilla"
+  },
+  {
+    "name": "Daudkandi",
+    "lat": 23.5333,
+    "lng": 90.7167,
+    "district": "Comilla"
+  },
+  {
+    "name": "Debidwar",
+    "lat": 23.6,
+    "lng": 90.9917,
+    "district": "Comilla"
+  },
+  {
+    "name": "Homna",
+    "lat": 23.6833,
+    "lng": 90.7917,
+    "district": "Comilla"
+  },
+  {
+    "name": "Laksam",
+    "lat": 23.246666666667,
+    "lng": 91.128333333333,
+    "district": "Comilla"
+  },
+  {
+    "name": "Lalmai",
+    "lat": 23.359,
+    "lng": 91.139,
+    "district": "Comilla"
+  },
+  {
+    "name": "Meghna",
+    "lat": 23.627,
+    "lng": 90.7037,
+    "district": "Comilla"
+  },
+  {
+    "name": "Monohorgonj",
+    "lat": 23.1667,
+    "lng": 91.0667,
+    "district": "Comilla"
+  },
+  {
+    "name": "Muradnagar",
+    "lat": 23.6385,
+    "lng": 90.9325,
+    "district": "Comilla"
+  },
+  {
+    "name": "Nangalkot",
+    "lat": 23.13,
+    "lng": 91.22,
+    "district": "Comilla"
+  },
+  {
+    "name": "Titas",
+    "lat": 23.6,
+    "lng": 90.7667,
+    "district": "Comilla"
+  },
+  {
+    "name": "Chakaria",
+    "lat": 21.7861,
+    "lng": 92.0778,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Cox's Bazar Sadar",
+    "lat": 21.45,
+    "lng": 91.9833,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Eidgaon",
+    "lat": 21.5529,
+    "lng": 92.0721,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Kutubdia",
+    "lat": 21.8167,
+    "lng": 91.8583,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Maheshkhali",
+    "lat": 21.55,
+    "lng": 91.95,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Pekua",
+    "lat": 21.825,
+    "lng": 91.975,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Ramu",
+    "lat": 21.44,
+    "lng": 92.12,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Teknaf",
+    "lat": 20.8667,
+    "lng": 92.3,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Ukhia",
+    "lat": 21.22,
+    "lng": 92.12,
+    "district": "Cox's Bazar"
+  },
+  {
+    "name": "Dhamrai",
+    "lat": 23.94,
+    "lng": 90.15,
+    "district": "Dhaka"
+  },
+  {
+    "name": "Dohar",
+    "lat": 23.5958,
+    "lng": 90.1222,
+    "district": "Dhaka"
+  },
+  {
+    "name": "Keraniganj",
+    "lat": 23.683333333333,
+    "lng": 90.333333333333,
+    "district": "Dhaka"
+  },
+  {
+    "name": "Nawabganj",
+    "lat": 23.6667,
+    "lng": 90.1667,
+    "district": "Dhaka"
+  },
+  {
+    "name": "Savar",
+    "lat": 23.88,
+    "lng": 90.28,
+    "district": "Dhaka"
+  },
+  {
+    "name": "Biral",
+    "lat": 25.6333,
+    "lng": 88.5333,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Birampur",
+    "lat": 25.3783,
+    "lng": 88.9833,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Birganj",
+    "lat": 26.0,
+    "lng": 88.5833,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Bochaganj",
+    "lat": 25.8,
+    "lng": 88.4611,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Chirirbandar",
+    "lat": 25.6625,
+    "lng": 88.7833,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Dinajpur Sadar",
+    "lat": 25.6333,
+    "lng": 88.65,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Fulbari",
+    "lat": 25.49504,
+    "lng": 88.95029,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Ghoraghat",
+    "lat": 25.2458,
+    "lng": 89.2167,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Hakimpur",
+    "lat": 25.2833,
+    "lng": 89.0167,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Kaharole",
+    "lat": 25.7917,
+    "lng": 88.6,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Khansama",
+    "lat": 25.85,
+    "lng": 88.78,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Nawabganj",
+    "lat": 25.4167,
+    "lng": 89.0833,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Parbatipur",
+    "lat": 25.61,
+    "lng": 88.91,
+    "district": "Dinajpur"
+  },
+  {
+    "name": "Alfadanga",
+    "lat": 23.28978,
+    "lng": 89.70277,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Bhanga",
+    "lat": 23.3833,
+    "lng": 89.9833,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Boalmari",
+    "lat": 23.3917,
+    "lng": 89.6833,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Charbhadrasan",
+    "lat": 23.55833,
+    "lng": 90.08333,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Faridpur Sadar",
+    "lat": 23.5958,
+    "lng": 89.8306,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Madhukhali",
+    "lat": 23.54,
+    "lng": 89.62,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Sadarpur",
+    "lat": 23.4657,
+    "lng": 90.02799,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Saltha",
+    "lat": 23.41,
+    "lng": 89.83,
+    "district": "Faridpur"
+  },
+  {
+    "name": "Chhagalnaiya",
+    "lat": 23.0361,
+    "lng": 91.5194,
+    "district": "Feni"
+  },
+  {
+    "name": "Daganbhuiyan",
+    "lat": 22.9375,
+    "lng": 91.3042,
+    "district": "Feni"
+  },
+  {
+    "name": "Feni Sadar",
+    "lat": 23.0167,
+    "lng": 91.3917,
+    "district": "Feni"
+  },
+  {
+    "name": "Fulgazi",
+    "lat": 23.13333,
+    "lng": 91.43333,
+    "district": "Feni"
+  },
+  {
+    "name": "Parshuram",
+    "lat": 23.216666666667,
+    "lng": 91.441666666667,
+    "district": "Feni"
+  },
+  {
+    "name": "Sonagazi",
+    "lat": 22.85,
+    "lng": 91.3917,
+    "district": "Feni"
+  },
+  {
+    "name": "Gaibandha Sadar",
+    "lat": 25.325,
+    "lng": 89.6278,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Gobindaganj",
+    "lat": 25.17,
+    "lng": 89.36,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Palashbari",
+    "lat": 25.2833,
+    "lng": 89.35,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Phulchhari",
+    "lat": 25.26,
+    "lng": 89.65,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Rony",
+    "lat": 25.564362222222,
+    "lng": 89.51909,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Sadullapur",
+    "lat": 25.3833,
+    "lng": 89.4667,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Saghata",
+    "lat": 25.1056,
+    "lng": 89.5861,
+    "district": "Gaibandha"
+  },
+  {
+    "name": "Gazipur Sadar",
+    "lat": 24.0,
+    "lng": 90.425,
+    "district": "Gazipur"
+  },
+  {
+    "name": "Kaliakair",
+    "lat": 24.075,
+    "lng": 90.2167,
+    "district": "Gazipur"
+  },
+  {
+    "name": "Kaliganj",
+    "lat": 23.925,
+    "lng": 90.5667,
+    "district": "Gazipur"
+  },
+  {
+    "name": "Kapasia",
+    "lat": 24.1,
+    "lng": 90.57,
+    "district": "Gazipur"
+  },
+  {
+    "name": "Sreepur",
+    "lat": 24.2,
+    "lng": 90.4667,
+    "district": "Gazipur"
+  },
+  {
+    "name": "Gopalganj Sadar",
+    "lat": 23.03,
+    "lng": 89.86,
+    "district": "Gopalganj"
+  },
+  {
+    "name": "Kashiani",
+    "lat": 23.2167,
+    "lng": 89.7,
+    "district": "Gopalganj"
+  },
+  {
+    "name": "Kotalipara",
+    "lat": 22.9833,
+    "lng": 89.9917,
+    "district": "Gopalganj"
+  },
+  {
+    "name": "Muksudpur",
+    "lat": 23.3167,
+    "lng": 89.8667,
+    "district": "Gopalganj"
+  },
+  {
+    "name": "Tungipara",
+    "lat": 22.9,
+    "lng": 89.8833,
+    "district": "Gopalganj"
+  },
+  {
+    "name": "Ajmiriganj",
+    "lat": 24.5472,
+    "lng": 91.25,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Bahubal",
+    "lat": 24.3556,
+    "lng": 91.5417,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Baniachang",
+    "lat": 24.5417,
+    "lng": 91.3333,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Chunarughat",
+    "lat": 24.2,
+    "lng": 91.516666666667,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Habiganj Sadar",
+    "lat": 24.375,
+    "lng": 91.4167,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Lakhai",
+    "lat": 24.29,
+    "lng": 91.27,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Madhabpur",
+    "lat": 24.1028,
+    "lng": 91.2917,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Nabiganj",
+    "lat": 24.566666666667,
+    "lng": 91.515,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Sayestaganj",
+    "lat": 24.2733003,
+    "lng": 91.4463813,
+    "district": "Habiganj"
+  },
+  {
+    "name": "Bakshiganj",
+    "lat": 25.183098484928,
+    "lng": 89.870176257716,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Dewanganj",
+    "lat": 25.28,
+    "lng": 89.77,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Islampur",
+    "lat": 25.0833,
+    "lng": 89.7917,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Jamalpur Sadar",
+    "lat": 24.9167,
+    "lng": 89.9583,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Madarganj",
+    "lat": 24.8917,
+    "lng": 89.75,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Melandaha",
+    "lat": 24.9667,
+    "lng": 89.8333,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Sarishabari",
+    "lat": 24.7417,
+    "lng": 89.8333,
+    "district": "Jamalpur"
+  },
+  {
+    "name": "Abhaynagar",
+    "lat": 23.016666666667,
+    "lng": 89.433333333333,
+    "district": "Jashore"
+  },
+  {
+    "name": "Bagherpara",
+    "lat": 23.2167,
+    "lng": 89.35,
+    "district": "Jashore"
+  },
+  {
+    "name": "Chaugachha",
+    "lat": 23.2667,
+    "lng": 89.025,
+    "district": "Jashore"
+  },
+  {
+    "name": "Jashore Sadar",
+    "lat": 23.1681,
+    "lng": 89.2042,
+    "district": "Jashore"
+  },
+  {
+    "name": "Jhikargacha",
+    "lat": 23.1,
+    "lng": 89.1333,
+    "district": "Jashore"
+  },
+  {
+    "name": "Keshabpur",
+    "lat": 22.9042,
+    "lng": 89.5667,
+    "district": "Jashore"
+  },
+  {
+    "name": "Manirampur",
+    "lat": 23.0167,
+    "lng": 89.2333,
+    "district": "Jashore"
+  },
+  {
+    "name": "Sharsha",
+    "lat": 23.0744,
+    "lng": 88.8667,
+    "district": "Jashore"
+  },
+  {
+    "name": "Jhalakathi Sadar",
+    "lat": 22.6406,
+    "lng": 90.19868,
+    "district": "Jhalokati"
+  },
+  {
+    "name": "Kathalia",
+    "lat": 22.4,
+    "lng": 90.125,
+    "district": "Jhalokati"
+  },
+  {
+    "name": "Nalchity",
+    "lat": 22.61,
+    "lng": 90.28,
+    "district": "Jhalokati"
+  },
+  {
+    "name": "Rajapur",
+    "lat": 22.5667,
+    "lng": 90.1417,
+    "district": "Jhalokati"
+  },
+  {
+    "name": "Harinakunda",
+    "lat": 23.65,
+    "lng": 89.08,
+    "district": "Jhenaidah"
+  },
+  {
+    "name": "Jhenaidah Sadar",
+    "lat": 23.5417,
+    "lng": 89.1833,
+    "district": "Jhenaidah"
+  },
+  {
+    "name": "Kaliganj",
+    "lat": 23.4139,
+    "lng": 89.1333,
+    "district": "Jhenaidah"
+  },
+  {
+    "name": "Kotchandpur",
+    "lat": 23.4,
+    "lng": 89.0167,
+    "district": "Jhenaidah"
+  },
+  {
+    "name": "Maheshpur",
+    "lat": 23.35,
+    "lng": 88.9125,
+    "district": "Jhenaidah"
+  },
+  {
+    "name": "Shailkupa",
+    "lat": 23.6917,
+    "lng": 89.25,
+    "district": "Jhenaidah"
+  },
+  {
+    "name": "Akkelpur",
+    "lat": 24.975,
+    "lng": 89.02,
+    "district": "Joypurhat"
+  },
+  {
+    "name": "Joypurhat Sadar",
+    "lat": 25.1,
+    "lng": 89.03333333,
+    "district": "Joypurhat"
+  },
+  {
+    "name": "Kalai",
+    "lat": 25.0583,
+    "lng": 89.1833,
+    "district": "Joypurhat"
+  },
+  {
+    "name": "Khetlal",
+    "lat": 25.02,
+    "lng": 89.11,
+    "district": "Joypurhat"
+  },
+  {
+    "name": "Panchbibi",
+    "lat": 25.195,
+    "lng": 89.02,
+    "district": "Joypurhat"
+  },
+  {
+    "name": "Dighinala",
+    "lat": 23.24541,
+    "lng": 92.06672,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Guimara",
+    "lat": 22.98333333,
+    "lng": 91.88333333,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Khagrachhari Sadar",
+    "lat": 23.0417,
+    "lng": 91.9944,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Lakshmichhari",
+    "lat": 22.81,
+    "lng": 91.94,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Mahalchhari",
+    "lat": 22.92,
+    "lng": 92.025,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Manikchhari",
+    "lat": 22.835,
+    "lng": 91.83667,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Matiranga",
+    "lat": 23.09,
+    "lng": 91.88,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Panchhari",
+    "lat": 23.29,
+    "lng": 91.9,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Ramgarh",
+    "lat": 22.9667,
+    "lng": 91.7,
+    "district": "Khagrachhari"
+  },
+  {
+    "name": "Batiaghata",
+    "lat": 22.7417,
+    "lng": 89.5167,
+    "district": "Khulna"
+  },
+  {
+    "name": "Dacope",
+    "lat": 22.5722,
+    "lng": 89.5111,
+    "district": "Khulna"
+  },
+  {
+    "name": "Dighalia",
+    "lat": 22.9083,
+    "lng": 89.5333,
+    "district": "Khulna"
+  },
+  {
+    "name": "Dumuria",
+    "lat": 22.8083,
+    "lng": 89.425,
+    "district": "Khulna"
+  },
+  {
+    "name": "Koyra",
+    "lat": 22.3417,
+    "lng": 89.3,
+    "district": "Khulna"
+  },
+  {
+    "name": "Paikgachha",
+    "lat": 22.5889,
+    "lng": 89.3361,
+    "district": "Khulna"
+  },
+  {
+    "name": "Phultala",
+    "lat": 22.975,
+    "lng": 89.4583,
+    "district": "Khulna"
+  },
+  {
+    "name": "Rupsa",
+    "lat": 22.81,
+    "lng": 89.63,
+    "district": "Khulna"
+  },
+  {
+    "name": "Terokhada",
+    "lat": 22.91,
+    "lng": 89.66,
+    "district": "Khulna"
+  },
+  {
+    "name": "Austagram",
+    "lat": 24.2667,
+    "lng": 91.125,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Bajitpur",
+    "lat": 24.2167,
+    "lng": 90.9583,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Bhairab",
+    "lat": 24.05,
+    "lng": 90.98333333,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Hossainpur",
+    "lat": 24.4167,
+    "lng": 90.65,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Itna",
+    "lat": 24.5333,
+    "lng": 91.0833,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Karimganj",
+    "lat": 24.4583,
+    "lng": 90.8833,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Katiadi",
+    "lat": 24.25,
+    "lng": 90.7917,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Kishoreganj Sadar",
+    "lat": 24.4333,
+    "lng": 90.7833,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Kuliarchar",
+    "lat": 24.155,
+    "lng": 90.9,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Mithamain",
+    "lat": 24.425,
+    "lng": 91.045,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Nikli",
+    "lat": 24.33,
+    "lng": 90.96,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Pakundia",
+    "lat": 24.328888888889,
+    "lng": 90.681666666667,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Tarail",
+    "lat": 24.55,
+    "lng": 90.9,
+    "district": "Kishoreganj"
+  },
+  {
+    "name": "Bhurungamari",
+    "lat": 26.125,
+    "lng": 89.6833,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Char Rajibpur",
+    "lat": 25.4,
+    "lng": 89.6917,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Chilmari",
+    "lat": 25.5667,
+    "lng": 89.6917,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Kurigram Sadar",
+    "lat": 25.8167,
+    "lng": 89.65,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Nageshwari",
+    "lat": 25.96,
+    "lng": 89.74,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Phulbari",
+    "lat": 25.95,
+    "lng": 89.566666666667,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Rajarhat",
+    "lat": 25.78,
+    "lng": 89.56,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Rowmari",
+    "lat": 25.5625,
+    "lng": 89.85,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Ulipur",
+    "lat": 25.6639,
+    "lng": 89.6333,
+    "district": "Kurigram"
+  },
+  {
+    "name": "Bheramara",
+    "lat": 24.0167,
+    "lng": 88.9917,
+    "district": "Kushtia"
+  },
+  {
+    "name": "Daulatpur",
+    "lat": 24.0014,
+    "lng": 88.875,
+    "district": "Kushtia"
+  },
+  {
+    "name": "Khoksa",
+    "lat": 23.8,
+    "lng": 89.2833,
+    "district": "Kushtia"
+  },
+  {
+    "name": "Kumarkhali",
+    "lat": 23.8564724,
+    "lng": 89.114823,
+    "district": "Kushtia"
+  },
+  {
+    "name": "Kushtia Sadar",
+    "lat": 23.9,
+    "lng": 89.1333,
+    "district": "Kushtia"
+  },
+  {
+    "name": "Mirpur",
+    "lat": 23.9333,
+    "lng": 89.0,
+    "district": "Kushtia"
+  },
+  {
+    "name": "Kamalnagar",
+    "lat": 22.73,
+    "lng": 90.88,
+    "district": "Lakshmipur"
+  },
+  {
+    "name": "Lakshmipur Sadar",
+    "lat": 22.95,
+    "lng": 90.825,
+    "district": "Lakshmipur"
+  },
+  {
+    "name": "Raipur",
+    "lat": 23.01,
+    "lng": 90.72,
+    "district": "Lakshmipur"
+  },
+  {
+    "name": "Ramganj",
+    "lat": 23.105,
+    "lng": 90.875,
+    "district": "Lakshmipur"
+  },
+  {
+    "name": "Ramgati",
+    "lat": 22.6056,
+    "lng": 90.9972,
+    "district": "Lakshmipur"
+  },
+  {
+    "name": "Aditmari",
+    "lat": 25.925,
+    "lng": 89.35,
+    "district": "Lalmonirhat"
+  },
+  {
+    "name": "Hatibandha",
+    "lat": 26.1125,
+    "lng": 89.1333,
+    "district": "Lalmonirhat"
+  },
+  {
+    "name": "Kaliganj",
+    "lat": 25.9676,
+    "lng": 89.2068,
+    "district": "Lalmonirhat"
+  },
+  {
+    "name": "Lalmonirhat Sadar",
+    "lat": 25.915,
+    "lng": 89.45,
+    "district": "Lalmonirhat"
+  },
+  {
+    "name": "Patgram",
+    "lat": 26.35,
+    "lng": 89.01666667,
+    "district": "Lalmonirhat"
+  },
+  {
+    "name": "Dasar",
+    "lat": 23.0609195,
+    "lng": 90.1489887,
+    "district": "Madaripur"
+  },
+  {
+    "name": "Kalkini",
+    "lat": 23.0667,
+    "lng": 90.2417,
+    "district": "Madaripur"
+  },
+  {
+    "name": "Madaripur Sadar",
+    "lat": 23.2,
+    "lng": 90.18,
+    "district": "Madaripur"
+  },
+  {
+    "name": "Rajoir",
+    "lat": 23.19,
+    "lng": 90.04,
+    "district": "Madaripur"
+  },
+  {
+    "name": "Shibchar",
+    "lat": 23.35,
+    "lng": 90.1667,
+    "district": "Madaripur"
+  },
+  {
+    "name": "Magura Sadar",
+    "lat": 23.4875,
+    "lng": 89.4208,
+    "district": "Magura"
+  },
+  {
+    "name": "Mohammadpur",
+    "lat": 23.405,
+    "lng": 89.605,
+    "district": "Magura"
+  },
+  {
+    "name": "Shalikha",
+    "lat": 23.305,
+    "lng": 89.38,
+    "district": "Magura"
+  },
+  {
+    "name": "Sreepur",
+    "lat": 23.6,
+    "lng": 89.3875,
+    "district": "Magura"
+  },
+  {
+    "name": "Daulatpur",
+    "lat": 23.9611,
+    "lng": 89.8417,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Ghior",
+    "lat": 23.89614,
+    "lng": 89.85005,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Harirampur",
+    "lat": 23.7333,
+    "lng": 89.9667,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Manikgonj Sadar",
+    "lat": 23.85,
+    "lng": 90.0111,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Saturia",
+    "lat": 23.5925,
+    "lng": 90.0231,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Shivalaya",
+    "lat": 23.8333,
+    "lng": 89.7917,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Singair",
+    "lat": 23.8167,
+    "lng": 90.15,
+    "district": "Manikganj"
+  },
+  {
+    "name": "Gangni",
+    "lat": 23.816666666667,
+    "lng": 88.755,
+    "district": "Meherpur"
+  },
+  {
+    "name": "Meherpur Sadar",
+    "lat": 23.775,
+    "lng": 88.6417,
+    "district": "Meherpur"
+  },
+  {
+    "name": "Mujibnagar",
+    "lat": 23.65003,
+    "lng": 88.59804,
+    "district": "Meherpur"
+  },
+  {
+    "name": "Barlekha",
+    "lat": 24.7083,
+    "lng": 92.2,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Juri",
+    "lat": 24.58006,
+    "lng": 92.164672,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Kamalganj",
+    "lat": 24.34,
+    "lng": 91.84,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Kulaura",
+    "lat": 24.5,
+    "lng": 92.05,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Maulvibazar Sadar",
+    "lat": 24.4778,
+    "lng": 91.7667,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Rajnagar",
+    "lat": 24.516666666667,
+    "lng": 91.866666666667,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Sreemangal",
+    "lat": 24.3083,
+    "lng": 91.7333,
+    "district": "Moulvibazar"
+  },
+  {
+    "name": "Gazaria",
+    "lat": 23.5417,
+    "lng": 90.6083,
+    "district": "Munshiganj"
+  },
+  {
+    "name": "Lohajang",
+    "lat": 23.4667,
+    "lng": 90.3417,
+    "district": "Munshiganj"
+  },
+  {
+    "name": "Munshiganj Sadar",
+    "lat": 23.4583,
+    "lng": 90.5417,
+    "district": "Munshiganj"
+  },
+  {
+    "name": "Sirajdikhan",
+    "lat": 23.6,
+    "lng": 90.39,
+    "district": "Munshiganj"
+  },
+  {
+    "name": "Sreenagar",
+    "lat": 23.5361,
+    "lng": 90.2917,
+    "district": "Munshiganj"
+  },
+  {
+    "name": "Tongibari",
+    "lat": 23.48,
+    "lng": 90.46,
+    "district": "Munshiganj"
+  },
+  {
+    "name": "Bhaluka",
+    "lat": 24.375,
+    "lng": 90.378333333333,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Dhobaura",
+    "lat": 25.11,
+    "lng": 90.52,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Fulbaria",
+    "lat": 24.6333,
+    "lng": 90.2667,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Gaffargaon",
+    "lat": 24.4167,
+    "lng": 90.55,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Gauripur",
+    "lat": 24.75833333,
+    "lng": 90.575,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Haluaghat",
+    "lat": 25.09,
+    "lng": 90.35,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Ishwarganj",
+    "lat": 24.6833,
+    "lng": 90.625,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Muktagachha",
+    "lat": 24.7583,
+    "lng": 90.2667,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Mymensingh Sadar",
+    "lat": 24.76,
+    "lng": 90.4,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Nandail",
+    "lat": 24.5667,
+    "lng": 90.6833,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Phulpur",
+    "lat": 24.95,
+    "lng": 90.361666666667,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Tarakanda",
+    "lat": 24.85,
+    "lng": 90.433333333333,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Trishal",
+    "lat": 24.575,
+    "lng": 90.391666666667,
+    "district": "Mymensingh"
+  },
+  {
+    "name": "Atrai",
+    "lat": 24.63,
+    "lng": 88.99,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Badalgachhi",
+    "lat": 24.96666667,
+    "lng": 88.9,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Dhamoirhat",
+    "lat": 25.14,
+    "lng": 88.85,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Manda",
+    "lat": 24.775,
+    "lng": 88.67,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Mohadevpur",
+    "lat": 24.9183,
+    "lng": 88.7483,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Naogaon Sadar",
+    "lat": 24.8,
+    "lng": 88.9,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Niamatpur",
+    "lat": 24.8583,
+    "lng": 88.5667,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Patnitala",
+    "lat": 25.05,
+    "lng": 88.7333,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Porsha",
+    "lat": 25.025,
+    "lng": 88.4833,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Raninagar",
+    "lat": 24.71,
+    "lng": 89.02,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Sapahar",
+    "lat": 25.125,
+    "lng": 88.581666666667,
+    "district": "Naogaon"
+  },
+  {
+    "name": "Kalia",
+    "lat": 23.0333,
+    "lng": 89.6167,
+    "district": "Narail"
+  },
+  {
+    "name": "Lohagara",
+    "lat": 23.1833,
+    "lng": 89.6625,
+    "district": "Narail"
+  },
+  {
+    "name": "Narail Sadar",
+    "lat": 23.175,
+    "lng": 89.505,
+    "district": "Narail"
+  },
+  {
+    "name": "Araihazar",
+    "lat": 23.7917,
+    "lng": 90.65,
+    "district": "Narayanganj"
+  },
+  {
+    "name": "Bandar",
+    "lat": 23.64,
+    "lng": 90.54,
+    "district": "Narayanganj"
+  },
+  {
+    "name": "Narayanganj Sadar",
+    "lat": 23.63,
+    "lng": 90.48,
+    "district": "Narayanganj"
+  },
+  {
+    "name": "Rupganj",
+    "lat": 23.7931,
+    "lng": 90.5167,
+    "district": "Narayanganj"
+  },
+  {
+    "name": "Sonargaon",
+    "lat": 23.6583,
+    "lng": 90.6083,
+    "district": "Narayanganj"
+  },
+  {
+    "name": "Belabo",
+    "lat": 24.0917,
+    "lng": 90.85,
+    "district": "Narsingdi"
+  },
+  {
+    "name": "Monohardi",
+    "lat": 24.1278,
+    "lng": 90.7,
+    "district": "Narsingdi"
+  },
+  {
+    "name": "Narsingdi Sadar",
+    "lat": 23.9167,
+    "lng": 90.725,
+    "district": "Narsingdi"
+  },
+  {
+    "name": "Palash",
+    "lat": 23.95,
+    "lng": 90.625,
+    "district": "Narsingdi"
+  },
+  {
+    "name": "Raipura",
+    "lat": 23.9667,
+    "lng": 90.875,
+    "district": "Narsingdi"
+  },
+  {
+    "name": "Shibpur",
+    "lat": 24.375,
+    "lng": 90.7375,
+    "district": "Narsingdi"
+  },
+  {
+    "name": "Bagatipara",
+    "lat": 24.33,
+    "lng": 88.945,
+    "district": "Natore"
+  },
+  {
+    "name": "Baraigram",
+    "lat": 24.26,
+    "lng": 89.12,
+    "district": "Natore"
+  },
+  {
+    "name": "Gurudaspur",
+    "lat": 24.3667,
+    "lng": 89.25,
+    "district": "Natore"
+  },
+  {
+    "name": "Lalpur",
+    "lat": 24.1833,
+    "lng": 88.975,
+    "district": "Natore"
+  },
+  {
+    "name": "Naldanga",
+    "lat": 24.26,
+    "lng": 89.9,
+    "district": "Natore"
+  },
+  {
+    "name": "Natore Sadar",
+    "lat": 24.4139,
+    "lng": 88.93,
+    "district": "Natore"
+  },
+  {
+    "name": "Singra",
+    "lat": 24.5,
+    "lng": 89.13333333,
+    "district": "Natore"
+  },
+  {
+    "name": "Bholahat",
+    "lat": 24.89,
+    "lng": 88.22,
+    "district": "Nawabganj"
+  },
+  {
+    "name": "Chapai Nawabganj Sadar",
+    "lat": 24.6,
+    "lng": 88.2667,
+    "district": "Nawabganj"
+  },
+  {
+    "name": "Gomastapur",
+    "lat": 24.775,
+    "lng": 88.2833,
+    "district": "Nawabganj"
+  },
+  {
+    "name": "Nachol",
+    "lat": 24.73,
+    "lng": 88.42,
+    "district": "Nawabganj"
+  },
+  {
+    "name": "Shibganj Upazila, Nawabganj District",
+    "lat": 24.6833,
+    "lng": 88.1667,
+    "district": "Nawabganj"
+  },
+  {
+    "name": "Atpara",
+    "lat": 24.8083,
+    "lng": 90.8667,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Barhatta",
+    "lat": 24.9,
+    "lng": 90.875,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Durgapur",
+    "lat": 25.125,
+    "lng": 90.6875,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Kalmakanda",
+    "lat": 25.0833,
+    "lng": 90.8917,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Kendua",
+    "lat": 24.65,
+    "lng": 90.8417,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Khaliajuri",
+    "lat": 24.7,
+    "lng": 91.12,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Madan",
+    "lat": 24.7167,
+    "lng": 90.9667,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Mohanganj",
+    "lat": 24.8667,
+    "lng": 90.9667,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Netrokona Sadar",
+    "lat": 24.875,
+    "lng": 90.7333,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Purbadhala",
+    "lat": 24.9333,
+    "lng": 90.6028,
+    "district": "Netrokona"
+  },
+  {
+    "name": "Dimla",
+    "lat": 26.16,
+    "lng": 89.0,
+    "district": "Nilphamari"
+  },
+  {
+    "name": "Domar",
+    "lat": 26.1,
+    "lng": 88.8361,
+    "district": "Nilphamari"
+  },
+  {
+    "name": "Jaldhaka",
+    "lat": 26.03,
+    "lng": 88.99,
+    "district": "Nilphamari"
+  },
+  {
+    "name": "Kishoreganj",
+    "lat": 25.9111,
+    "lng": 89.025,
+    "district": "Nilphamari"
+  },
+  {
+    "name": "Nilphamari Sadar",
+    "lat": 25.9417,
+    "lng": 88.8444,
+    "district": "Nilphamari"
+  },
+  {
+    "name": "Saidpur",
+    "lat": 25.7778,
+    "lng": 88.8917,
+    "district": "Nilphamari"
+  },
+  {
+    "name": "Begumganj",
+    "lat": 22.95,
+    "lng": 91.1,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Chatkhil",
+    "lat": 23.05,
+    "lng": 90.9583,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Companiganj",
+    "lat": 22.875,
+    "lng": 91.2833,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Hatiya",
+    "lat": 22.34,
+    "lng": 91.09,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Kabirhat",
+    "lat": 22.8333,
+    "lng": 91.2,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Noakhali Sadar",
+    "lat": 22.68,
+    "lng": 91.12,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Senbagh",
+    "lat": 22.9833,
+    "lng": 91.2333,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Sonaimuri",
+    "lat": 23.03833333,
+    "lng": 91.10833333,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Suborno Char",
+    "lat": 22.6833,
+    "lng": 91.11,
+    "district": "Noakhali"
+  },
+  {
+    "name": "Atgharia",
+    "lat": 24.1333,
+    "lng": 89.25,
+    "district": "Pabna"
+  },
+  {
+    "name": "Bera",
+    "lat": 24.0667,
+    "lng": 89.625,
+    "district": "Pabna"
+  },
+  {
+    "name": "Bhangura",
+    "lat": 24.225,
+    "lng": 89.4,
+    "district": "Pabna"
+  },
+  {
+    "name": "Chatmohar",
+    "lat": 24.23,
+    "lng": 89.3,
+    "district": "Pabna"
+  },
+  {
+    "name": "Faridpur",
+    "lat": 24.15833,
+    "lng": 89.45333,
+    "district": "Pabna"
+  },
+  {
+    "name": "Ishwardi",
+    "lat": 24.15,
+    "lng": 89.0667,
+    "district": "Pabna"
+  },
+  {
+    "name": "Pabna Sadar",
+    "lat": 24.02,
+    "lng": 89.29,
+    "district": "Pabna"
+  },
+  {
+    "name": "Santhia",
+    "lat": 24.0583,
+    "lng": 89.5333,
+    "district": "Pabna"
+  },
+  {
+    "name": "Sujanagar",
+    "lat": 23.9167,
+    "lng": 89.4333,
+    "district": "Pabna"
+  },
+  {
+    "name": "Atwari",
+    "lat": 26.3083,
+    "lng": 88.4583,
+    "district": "Panchagarh"
+  },
+  {
+    "name": "Boda",
+    "lat": 26.2083,
+    "lng": 88.5597,
+    "district": "Panchagarh"
+  },
+  {
+    "name": "Debiganj",
+    "lat": 26.1185,
+    "lng": 88.7592,
+    "district": "Panchagarh"
+  },
+  {
+    "name": "Panchagarh Sadar",
+    "lat": 26.3347,
+    "lng": 88.5583,
+    "district": "Panchagarh"
+  },
+  {
+    "name": "Tetulia",
+    "lat": 26.483333333333,
+    "lng": 88.35,
+    "district": "Panchagarh"
+  },
+  {
+    "name": "Bauphal",
+    "lat": 22.45,
+    "lng": 90.53,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Dashmina",
+    "lat": 22.2833,
+    "lng": 90.5903,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Dumki",
+    "lat": 22.43333333,
+    "lng": 90.36666667,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Galachipa",
+    "lat": 22.1607,
+    "lng": 90.40512,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Kalapara",
+    "lat": 21.9861,
+    "lng": 90.2422,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Mirzaganj",
+    "lat": 22.36,
+    "lng": 90.22,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Patuakhali Sadar",
+    "lat": 22.37,
+    "lng": 90.32,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Rangabali",
+    "lat": 21.9333,
+    "lng": 90.4333,
+    "district": "Patuakhali"
+  },
+  {
+    "name": "Bhandaria",
+    "lat": 22.4889,
+    "lng": 90.0733,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Indurkani",
+    "lat": 22.50439,
+    "lng": 89.97897,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Kawkhali",
+    "lat": 22.62,
+    "lng": 90.07,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Mathbaria",
+    "lat": 22.2869,
+    "lng": 89.9667,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Nazirpur",
+    "lat": 22.77,
+    "lng": 89.98,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Pirojpur Sadar",
+    "lat": 22.6,
+    "lng": 89.99,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Swarupkat",
+    "lat": 22.7472,
+    "lng": 90.1036,
+    "district": "Pirojpur"
+  },
+  {
+    "name": "Baliakandi",
+    "lat": 23.635,
+    "lng": 89.55,
+    "district": "Rajbari"
+  },
+  {
+    "name": "Goalanda",
+    "lat": 23.7333,
+    "lng": 89.7611,
+    "district": "Rajbari"
+  },
+  {
+    "name": "Kalukhali",
+    "lat": 23.68,
+    "lng": 89.7,
+    "district": "Rajbari"
+  },
+  {
+    "name": "Pangsha",
+    "lat": 23.7917,
+    "lng": 89.4167,
+    "district": "Rajbari"
+  },
+  {
+    "name": "Rajbari Sadar",
+    "lat": 23.755,
+    "lng": 89.65,
+    "district": "Rajbari"
+  },
+  {
+    "name": "Bagha",
+    "lat": 24.1917,
+    "lng": 88.8333,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Bagmara",
+    "lat": 24.5639,
+    "lng": 88.8083,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Charghat",
+    "lat": 24.2833,
+    "lng": 88.775,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Durgapur",
+    "lat": 24.4556,
+    "lng": 88.7667,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Godagari",
+    "lat": 24.4667,
+    "lng": 88.3306,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Mohanpur",
+    "lat": 24.5639,
+    "lng": 88.65,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Paba",
+    "lat": 24.4417,
+    "lng": 88.6278,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Puthia",
+    "lat": 24.375,
+    "lng": 88.85,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Tanore",
+    "lat": 24.6028,
+    "lng": 88.5806,
+    "district": "Rajshahi"
+  },
+  {
+    "name": "Bagaichhari",
+    "lat": 23.15,
+    "lng": 92.1917,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Barkal",
+    "lat": 22.7333,
+    "lng": 92.3583,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Belaichhari",
+    "lat": 22.4667,
+    "lng": 92.375,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Juraichhari",
+    "lat": 22.6667,
+    "lng": 92.3833,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Kaptai",
+    "lat": 22.5,
+    "lng": 92.2167,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Kawkhali (Betbunia)",
+    "lat": 22.5333,
+    "lng": 92.0167,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Langadu",
+    "lat": 22.98,
+    "lng": 92.22,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Naniarchar",
+    "lat": 22.8583,
+    "lng": 92.1167,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Rajasthali",
+    "lat": 22.3833,
+    "lng": 92.2417,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Rangamati Sadar",
+    "lat": 22.65,
+    "lng": 92.1833,
+    "district": "Rangamati"
+  },
+  {
+    "name": "Badarganj",
+    "lat": 25.66666667,
+    "lng": 89.05,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Gangachara",
+    "lat": 25.85,
+    "lng": 89.2167,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Kaunia",
+    "lat": 25.7708,
+    "lng": 89.4167,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Mithapukur",
+    "lat": 25.5417,
+    "lng": 89.2833,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Pirgachha",
+    "lat": 25.67,
+    "lng": 89.42,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Pirganj",
+    "lat": 25.4153,
+    "lng": 89.3167,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Rangpur Sadar",
+    "lat": 25.7583,
+    "lng": 89.2333,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Taraganj",
+    "lat": 25.79,
+    "lng": 89.04,
+    "district": "Rangpur"
+  },
+  {
+    "name": "Assasuni",
+    "lat": 22.55,
+    "lng": 89.1681,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Debhata",
+    "lat": 22.5667,
+    "lng": 88.9667,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Kalaroa",
+    "lat": 22.88,
+    "lng": 89.03,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Kaliganj Upazila, Satkhira District",
+    "lat": 22.45,
+    "lng": 89.0417,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Satkhira Sadar",
+    "lat": 22.7167,
+    "lng": 89.075,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Shyamnagar",
+    "lat": 22.3306,
+    "lng": 89.1028,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Tala",
+    "lat": 22.75,
+    "lng": 89.25,
+    "district": "Satkhira"
+  },
+  {
+    "name": "Bhedarganj",
+    "lat": 23.23,
+    "lng": 90.55,
+    "district": "Shariatpur"
+  },
+  {
+    "name": "Damudya",
+    "lat": 23.1333,
+    "lng": 90.4333,
+    "district": "Shariatpur"
+  },
+  {
+    "name": "Gosairhat",
+    "lat": 23.076666666667,
+    "lng": 90.431666666667,
+    "district": "Shariatpur"
+  },
+  {
+    "name": "Naria",
+    "lat": 23.3,
+    "lng": 90.4,
+    "district": "Shariatpur"
+  },
+  {
+    "name": "Shariatpur Sadar",
+    "lat": 23.208333333333,
+    "lng": 90.35,
+    "district": "Shariatpur"
+  },
+  {
+    "name": "Zajira",
+    "lat": 23.16,
+    "lng": 90.13,
+    "district": "Shariatpur"
+  },
+  {
+    "name": "Jhenaigati",
+    "lat": 25.18,
+    "lng": 90.06,
+    "district": "Sherpur"
+  },
+  {
+    "name": "Nakla",
+    "lat": 24.983333333333,
+    "lng": 90.183333333333,
+    "district": "Sherpur"
+  },
+  {
+    "name": "Nalitabari",
+    "lat": 25.083333333333,
+    "lng": 90.185277777778,
+    "district": "Sherpur"
+  },
+  {
+    "name": "Sherpur Sadar",
+    "lat": 25.0,
+    "lng": 90.0167,
+    "district": "Sherpur"
+  },
+  {
+    "name": "Sreebardi",
+    "lat": 25.15,
+    "lng": 89.900555555556,
+    "district": "Sherpur"
+  },
+  {
+    "name": "Belkuchi",
+    "lat": 24.3,
+    "lng": 89.7,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Chauhali",
+    "lat": 24.2111,
+    "lng": 89.7208,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Kamarkhanda",
+    "lat": 24.38,
+    "lng": 89.65,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Kazipur",
+    "lat": 24.6417,
+    "lng": 89.65,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Raiganj",
+    "lat": 24.5014,
+    "lng": 89.5347,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Shahjadpur",
+    "lat": 24.17,
+    "lng": 89.588333333333,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Sirajganj Sadar",
+    "lat": 24.45833,
+    "lng": 89.7,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Tarash",
+    "lat": 24.4333,
+    "lng": 89.375,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Ullahpara",
+    "lat": 24.3194,
+    "lng": 89.5667,
+    "district": "Sirajganj"
+  },
+  {
+    "name": "Bishwamvarpur",
+    "lat": 25.1,
+    "lng": 91.3,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Chhatak",
+    "lat": 25.0417,
+    "lng": 91.675,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Derai",
+    "lat": 24.79,
+    "lng": 91.35,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Dharamapasha",
+    "lat": 24.9,
+    "lng": 91.0167,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Dowarabazar",
+    "lat": 25.05,
+    "lng": 91.5667,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Jagannathpur",
+    "lat": 24.766666666667,
+    "lng": 91.55,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Jamalganj",
+    "lat": 24.9833,
+    "lng": 91.2333,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Modhyanagar",
+    "lat": 24.9,
+    "lng": 91.0167,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Shantiganj",
+    "lat": 24.93951,
+    "lng": 91.41359,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Sullah",
+    "lat": 24.6264,
+    "lng": 91.25,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Sunamganj Sadar",
+    "lat": 25.06666667,
+    "lng": 91.4,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Tahirpur",
+    "lat": 25.0917,
+    "lng": 91.175,
+    "district": "Sunamganj"
+  },
+  {
+    "name": "Balaganj",
+    "lat": 24.71,
+    "lng": 91.8,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Beanibazar",
+    "lat": 24.825,
+    "lng": 92.1625,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Bishwanath",
+    "lat": 24.8083,
+    "lng": 91.7639,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Companiganj",
+    "lat": 25.0791,
+    "lng": 91.7542,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Dakshin Surma",
+    "lat": 24.82112,
+    "lng": 91.89039,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Fenchuganj",
+    "lat": 24.7083,
+    "lng": 91.9403,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Golapganj",
+    "lat": 24.8583,
+    "lng": 92.0208,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Gowainghat",
+    "lat": 25.08,
+    "lng": 91.97,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Jaintiapur",
+    "lat": 25.125,
+    "lng": 92.1167,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Kanaighat",
+    "lat": 25.0166,
+    "lng": 92.2472,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Osmani Nagar",
+    "lat": 24.718244,
+    "lng": 91.74657,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Sylhet Sadar",
+    "lat": 24.8917,
+    "lng": 91.8833,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Zakiganj",
+    "lat": 24.8778,
+    "lng": 92.3722,
+    "district": "Sylhet"
+  },
+  {
+    "name": "Basail",
+    "lat": 24.2167,
+    "lng": 90.05,
+    "district": "Tangail"
+  },
+  {
+    "name": "Bhuapur",
+    "lat": 24.4583,
+    "lng": 89.8667,
+    "district": "Tangail"
+  },
+  {
+    "name": "Delduar",
+    "lat": 24.1417,
+    "lng": 89.9667,
+    "district": "Tangail"
+  },
+  {
+    "name": "Dhanbari",
+    "lat": 24.680578,
+    "lng": 89.939184,
+    "district": "Tangail"
+  },
+  {
+    "name": "Ghatail",
+    "lat": 24.46666667,
+    "lng": 89.96666667,
+    "district": "Tangail"
+  },
+  {
+    "name": "Gopalpur",
+    "lat": 24.57,
+    "lng": 89.9,
+    "district": "Tangail"
+  },
+  {
+    "name": "Kalihati",
+    "lat": 24.3833,
+    "lng": 90.0083,
+    "district": "Tangail"
+  },
+  {
+    "name": "Madhupur",
+    "lat": 24.616666666667,
+    "lng": 90.018055555556,
+    "district": "Tangail"
+  },
+  {
+    "name": "Mirzapur",
+    "lat": 24.1083,
+    "lng": 90.0917,
+    "district": "Tangail"
+  },
+  {
+    "name": "Nagarpur",
+    "lat": 24.05,
+    "lng": 89.868055555556,
+    "district": "Tangail"
+  },
+  {
+    "name": "Sakhipur",
+    "lat": 24.316666666667,
+    "lng": 90.168055555556,
+    "district": "Tangail"
+  },
+  {
+    "name": "Tangail Sadar",
+    "lat": 24.25,
+    "lng": 89.9167,
+    "district": "Tangail"
+  },
+  {
+    "name": "Baliadangi",
+    "lat": 26.1,
+    "lng": 88.27,
+    "district": "Thakurgaon"
+  },
+  {
+    "name": "Bhully",
+    "lat": 26.128157,
+    "lng": 88.536183,
+    "district": "Thakurgaon"
+  },
+  {
+    "name": "Haripur",
+    "lat": 25.8083,
+    "lng": 88.1417,
+    "district": "Thakurgaon"
+  },
+  {
+    "name": "Pirganj",
+    "lat": 25.8542,
+    "lng": 88.3667,
+    "district": "Thakurgaon"
+  },
+  {
+    "name": "Ranisankail",
+    "lat": 25.88833333,
+    "lng": 88.25166667,
+    "district": "Thakurgaon"
+  },
+  {
+    "name": "Ruhia",
+    "lat": 26.182243,
+    "lng": 88.413547,
+    "district": "Thakurgaon"
+  },
+  {
+    "name": "Thakurgaon Sadar",
+    "lat": 26.08,
+    "lng": 88.47,
+    "district": "Thakurgaon"
+  }
+]

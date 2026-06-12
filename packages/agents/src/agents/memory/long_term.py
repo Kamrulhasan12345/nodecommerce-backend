@@ -1,22 +1,18 @@
 """Long-term memory (LTM) — Postgres + Neo4j EKG storage."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 import structlog
 from core.db import get_session
 from core.models.layer5_central import (
     CentralFinding,
-    CentralMultiplier,
     CentralResearchRun,
     CentralScraperRun,
 )
 from core.neo4j_client import get_neo4j_driver
-from knowledge_graph.ekg.writer import (
-    upsert_affects_edge,
-    upsert_event_node,
-    upsert_impact_edge,
-)
+from knowledge_graph.ekg.query import get_event_history_stats
+from knowledge_graph.ekg.writer import upsert_active_event, upsert_had_event
 from sqlalchemy import select
 
 logger = structlog.get_logger(__name__)
@@ -32,8 +28,10 @@ async def ltm_store_finding(finding: dict[str, Any]) -> str | None:
             source_url=finding.get("source_url", ""),
             content_summary=finding.get("content_summary", "")[:1000],
             event_type=finding.get("event_type", "unknown"),
+            subtype=finding.get("subtype"),
             affected_regions=finding.get("affected_regions", []),
             credibility_score=finding.get("credibility_score", 0.5),
+            extracted_at=datetime.now(UTC),
         ))
     logger.info("Finding stored in LTM", finding_id=finding_id, event_type=finding.get("event_type"))
     return finding_id
@@ -52,20 +50,6 @@ async def ltm_lookup_similar(event_type: str, since: datetime) -> list[dict[str,
         {"finding_id": r.finding_id, "event_type": r.event_type, "credibility": r.credibility_score, "summary": r.content_summary[:200]}
         for r in rows
     ]
-
-
-async def ltm_store_multiplier(district_id: str, product_id: str, multiplier: float, horizon: int, confidence: str) -> None:
-    """Store a central multiplier in Postgres."""
-    async with get_session() as session:
-        await session.merge(CentralMultiplier(
-            district_id=district_id,
-            product_id=product_id,
-            horizon_days=horizon,
-            multiplier=multiplier,
-            confidence_tier=confidence,
-            cap_applied=False,
-        ))
-    logger.info("Multiplier stored in LTM", district=district_id, product=product_id, multiplier=multiplier)
 
 
 async def ltm_log_scraper_run(scraper_type: str, items_scraped: int, items_validated: int) -> None:
@@ -93,28 +77,42 @@ async def ltm_log_research_run(trigger_type: str, findings_count: int, tokens_us
 
 
 async def ltm_store_ekg_event(
-    event_node_id: str,
+    event_id: str,
     event_type: str,
-    severity: float,
-    confidence: float,
-    valid_from: datetime,
-    valid_to: datetime,
-    impacts: list[dict[str, Any]] | None = None,
-    regions: list[str] | None = None,
+    subtype: str = "",
+    name: str = "",
+    start_date: str = "",
+    end_date: str = "",
+    scope: str = "local",
+    source: str = "central_agent",
+    confidence: float = 0.5,
+    impact_possibility: float = 0.0,
+    severity: float = 0.5,
+    severity_trend: str = "stable",
+    affected_upazila_ids: list[str] | None = None,
+    similar_to_history_id: str | None = None,
+    similarity_score: float = 0.0,
+    similarity_basis: str = "same_subtype",
 ) -> None:
-    """Store an event in the Neo4j EKG with impacts and region links."""
+    """Store an ActiveEvent in Neo4j EKG with AFFECTS_UPAZILA and SIMILAR_TO edges."""
     driver = await get_neo4j_driver()
-    await upsert_event_node(driver, event_node_id, event_type, severity, confidence, valid_from, valid_to)
-
-    if impacts:
-        for imp in impacts:
-            await upsert_impact_edge(
-                driver, event_node_id, imp["product_id"],
-                imp.get("magnitude", 1.0), valid_from, valid_to,
-            )
-
-    if regions:
-        for cluster_id in regions:
-            await upsert_affects_edge(driver, event_node_id, cluster_id)
-
-    logger.info("EKG event stored", event_node_id=event_node_id, event_type=event_type)
+    await upsert_active_event(
+        driver,
+        id=event_id,
+        event_type=event_type,
+        subtype=subtype,
+        name=name,
+        start_date=start_date,
+        end_date=end_date,
+        scope=scope,
+        source=source,
+        confidence=confidence,
+        impact_possibility=impact_possibility,
+        severity=severity,
+        severity_trend=severity_trend,
+        affected_upazila_ids=affected_upazila_ids,
+        similar_to_history_id=similar_to_history_id,
+        similarity_score=similarity_score,
+        similarity_basis=similarity_basis,
+    )
+    logger.info("EKG active event stored", event_id=event_id, event_type=event_type, severity=severity, severity_trend=severity_trend)

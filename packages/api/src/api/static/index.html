@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DemandForecast BD</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="/static/css/style.css?v=3" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Demand<span>Forecast</span> BD</h1>
+      <nav>
+        <a href="#" data-page="dashboard" class="active">Dashboard</a>
+        <a href="#" data-page="forecast-map">Forecast Map</a>
+        <a href="#" data-page="routes">Route Planning</a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <div id="page-dashboard" class="page active">
+        <div class="loading">Loading dashboard</div>
+      </div>
+      <div id="page-forecast-map" class="page">
+        <div class="loading">Loading map</div>
+      </div>
+      <div id="page-routes" class="page">
+        <div class="loading">Loading routes</div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9/dist/leaflet.js"></script>
+    <script src="/static/js/app.js?v=3"></script>
+  </body>
+</html>

@@ -15,8 +15,8 @@ async def fetch_node_features() -> pd.DataFrame:
     data = [
         {
             "node_id": n.node_id,
-            "node_type": n.node_type,
-            "district": n.district,
+            "tier": n.tier,
+            "district_id": n.district_id,
             "capacity": n.capacity or 0.0,
         }
         for n in rows

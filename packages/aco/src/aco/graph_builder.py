@@ -14,7 +14,7 @@ class GraphBuilder:
     async def build_district_graph(self) -> tuple[np.ndarray, list[str], dict]:
         async with get_session() as session:
             nodes_result = await session.execute(
-                select(Node).where(Node.node_type == "district")
+                select(Node).where(Node.tier == "district")
             )
             districts = list(nodes_result.scalars().all())
             district_ids = [d.node_id for d in districts]
@@ -83,8 +83,8 @@ class GraphBuilder:
         async with get_session() as session:
             nodes_result = await session.execute(
                 select(Node).where(
-                    Node.node_type == "upazila",
-                    Node.district == district_id,
+                    Node.tier == "upazila",
+                    Node.district_id == district_id,
                 )
             )
             upazilas = list(nodes_result.scalars().all())

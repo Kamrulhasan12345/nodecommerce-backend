@@ -1,3 +1,9 @@
+# ⚠️ BROKEN — do NOT enable until fixed.
+# Uses r.node_id / r.date / r.features which don't exist on v3 FeatureStore.
+# v3 FeatureStore has upazila_id, period, and 94 typed columns (f_ts_lag_*, f_prd_*, etc.).
+# Need rewrite to: read typed columns → group into 10 feature groups per ARCHITECTURE.md §22
+# → run KS test per group, not on raw blob.
+
 from datetime import datetime, timedelta
 
 from airflow import DAG

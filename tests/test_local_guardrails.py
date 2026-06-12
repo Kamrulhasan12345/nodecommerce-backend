@@ -1,93 +1,101 @@
-"""Tests for the Local Seller Agent guardrails."""
+"""Tests for the Local Seller Agent guardrails — v3 feature-based."""
 
 from datetime import datetime
 
 import pytest
 
-from agents.local.guardrails import check_cap, check_outlier, run_all_guardrails, GuardrailResult
+from unittest.mock import AsyncMock, MagicMock, patch
+
+
+def _mock_driver():
+    session = AsyncMock()
+    result = AsyncMock()
+    result.__aiter__.return_value = iter([])
+    result.single = AsyncMock(return_value=None)
+    session.run.return_value = result
+    driver = MagicMock()
+    driver.session.return_value = AsyncMock(__aenter__=AsyncMock(return_value=session), __aexit__=AsyncMock())
+    return driver
+
+
+from agents.local.guardrails import (
+    GuardrailResult,
+    check_spam,
+    check_requested_qty_sanity,
+    run_all_guardrails,
+)
 
 
 @pytest.mark.asyncio
-async def test_check_cap_within_limit():
-    result = await check_cap(1.5)
+async def test_spam_check_legitimate():
+    result = await check_spam("need to restock 200 units of rice")
     assert result.passed is True
-    assert result.check_type == "cap_check"
+    assert result.check_type == "spam_filter"
 
 
 @pytest.mark.asyncio
-async def test_check_cap_exceeds():
-    result = await check_cap(5.0)
+async def test_spam_check_obvious_spam():
+    result = await check_spam("buy now!!! cheap!!!")
     assert result.passed is False
-    assert result.check_type == "cap_check"
+    assert result.check_type == "spam_filter"
 
 
 @pytest.mark.asyncio
-async def test_check_outlier_insufficient_history():
-    result = await check_outlier(2.0, [])
+async def test_qty_sanity_normal():
+    result = await check_requested_qty_sanity(100.0)
     assert result.passed is True
+    assert result.check_type == "requested_qty_sanity"
 
 
 @pytest.mark.asyncio
-async def test_check_outlier_single_value():
-    result = await check_outlier(2.0, [1.0])
-    assert result.passed is True
-
-
-@pytest.mark.asyncio
-async def test_check_outlier_within_threshold():
-    result = await check_outlier(1.1, [1.0, 1.0, 1.0])
-    assert result.passed is True
-
-
-@pytest.mark.asyncio
-async def test_check_outlier_exceeds_threshold():
-    result = await check_outlier(5.0, [1.0, 1.0, 1.0, 1.0, 1.0])
+async def test_qty_sanity_excessive():
+    result = await check_requested_qty_sanity(1e9)
     assert result.passed is False
+    assert result.check_type == "requested_qty_sanity"
+
+
+@pytest.mark.asyncio
+async def test_qty_sanity_negative():
+    result = await check_requested_qty_sanity(-1.0)
+    assert result.passed is False
+    assert result.check_type == "requested_qty_sanity"
+
+
+@pytest.mark.asyncio
+async def test_qty_sanity_zero():
+    result = await check_requested_qty_sanity(0.0)
+    assert result.passed is False
+    assert result.check_type == "requested_qty_sanity"
 
 
 def test_guardrail_result_constructor():
-    r = GuardrailResult(passed=True, check_type="test", result="ok", cap_applied=None)
+    r = GuardrailResult(passed=True, check_type="test", result="ok")
     assert r.passed is True
     assert r.check_type == "test"
     assert r.result == "ok"
-    assert r.cap_applied is None
-
-
-def test_guardrail_result_with_cap():
-    r = GuardrailResult(passed=False, check_type="test", result="capped", cap_applied=2.0)
-    assert r.passed is False
-    assert r.cap_applied == 2.0
 
 
 @pytest.mark.asyncio
 async def test_run_all_guardrails_passes():
-    passed, results = await run_all_guardrails(
-        raw_input="legitimate request",
-        proposed_multiplier=1.2,
-        past_signals=[],
-    )
+    with (
+        patch("agents.local.guardrails.get_neo4j_driver", return_value=_mock_driver()),
+        patch("agents.local.guardrails.get_session"),
+    ):
+        passed, results = await run_all_guardrails(
+            raw_input="restock 200 units of rice",
+            requested_qty=200.0,
+            upazila_id="DHAKA_001",
+            product_id="RICE-001",
+        )
     assert isinstance(passed, bool)
-    assert len(results) >= 1
-    assert all(isinstance(r, GuardrailResult) for r in results)
+    assert len(results) >= 2
 
 
 @pytest.mark.asyncio
-async def test_cap_local_multiplier_threshold():
-    result = await check_cap(1.0)
-    assert result.passed is True
-
-
-@pytest.mark.asyncio
-async def test_run_all_guardrails_with_district_and_product():
+async def test_run_all_guardrails_no_location():
     passed, results = await run_all_guardrails(
-        raw_input="legitimate request for rice",
-        proposed_multiplier=1.0,
-        past_signals=[1.0, 1.0, 1.0],
-        district_id="DHAKA",
-        product_id="RICE-001",
+        raw_input="restock 200 units",
+        requested_qty=200.0,
     )
     assert isinstance(passed, bool)
-    assert len(results) >= 1
-    for r in results:
-        assert isinstance(r, GuardrailResult)
-        assert r.check_type in ("spam_filter", "outlier_check", "cap_check", "macro_collision")
+    assert len(results) >= 2

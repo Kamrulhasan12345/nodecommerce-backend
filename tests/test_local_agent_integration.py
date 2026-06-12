@@ -9,36 +9,38 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 
 
-async def _mock_neo4j_driver(*args, **kwargs):
-    """Create a mock AsyncDriver that supports async sessions."""
-    session = AsyncMock()
-    result = AsyncMock()
-    result.__aiter__.return_value = iter([])
-    result.single = AsyncMock(return_value=None)
-    session.run.return_value = result
-    driver = MagicMock()
-    driver.session.return_value = session  # async with session works b/c AsyncMock has __aenter__
-    return driver
-
-
 @pytest.mark.asyncio
 async def test_local_agent_builds_and_runs():
     """Test that the Local Agent state graph can be built and invoked with a mock LLM."""
+    mock_session = AsyncMock()
+    mock_result = AsyncMock()
+    mock_result.__aiter__.return_value = iter([])
+    mock_result.single = AsyncMock(return_value=None)
+    mock_session.run.return_value = mock_result
+    mock_driver = MagicMock()
+    mock_driver.session.return_value.__aenter__ = AsyncMock(return_value=mock_session)
+    mock_driver.session.return_value.__aexit__ = AsyncMock()
+    neo4j_patch = patch("agents.local.agent.get_neo4j_driver", return_value=mock_driver)
+
     with (
         patch("agents.local.agent.ChatGroq") as mock_llm,
-        patch("agents.local.agent.get_neo4j_driver", side_effect=_mock_neo4j_driver),
+        neo4j_patch,
         patch("agents.local.agent.get_session"),
-        patch("agents.local.agent.write_local_signal") as mock_write_signal,
-        patch("agents.local.agent.write_skg_signal"),
-        patch("agents.local.agent.write_skg_intent"),
-        patch("agents.local.agent.log_guardrail_results"),
+        patch("agents.local.guardrails.get_neo4j_driver", return_value=mock_driver),
+        patch("agents.local.guardrails.get_session"),
+        patch("agents.local.kg_writeback.get_session"),
+        patch("agents.local.kg_writeback.get_neo4j_driver", return_value=mock_driver),
+        patch("agents.local.kg_writeback.write_local_signal") as mock_write_signal,
+        patch("agents.local.kg_writeback.write_skg_signal"),
+        patch("agents.local.kg_writeback.write_skg_intent"),
+        patch("agents.local.guardrails.log_guardrail_results"),
         patch("langchain_groq.chat_models.ChatGroq") as mock_guardrail_llm,
         patch("monitoring.metrics.agent_run_total"),
         patch("monitoring.metrics.agent_run_duration"),
         patch("monitoring.metrics.agent_tokens_used"),
     ):
         mock_response = MagicMock()
-        mock_response.content = "MULTIPLIER: 1.5\nRATIONALE: Increased demand due to festival season"
+        mock_response.content = "REQUESTED_QTY: 100.0\nSURPLUS_QTY: 20.0\nCURRENT_STOCK: 50.0\nSALES_RATE: 10.0\nCONFIDENCE: high\nRATIONALE: Festival season restocking"
 
         mock_instance = AsyncMock()
         mock_instance.ainvoke.return_value = mock_response

@@ -1,11 +1,11 @@
-"""Daily inference — runs macro + local predict, hybrid merge, writes demand_forecasts."""
-
+"""Daily inference — runs GlobalLightGBM predict + trust-weighted agent adjustment + q*."""
 import asyncio
 import time
 
 import structlog
 from core.db import engine
-from forecasting.pipeline import run_forecasting_pipeline
+from forecasting.inference import daily_infer
+from forecasting.trust_update import update_trust_scores
 from monitoring.metrics import (
     pipeline_job_duration,
     pipeline_job_failure,
@@ -22,10 +22,12 @@ def main() -> None:
     logger.info("job.daily_inference.start")
     engine.sync_engine.dispose()
     try:
-        asyncio.run(run_forecasting_pipeline())
+        trust_updated = asyncio.run(update_trust_scores())
+        logger.info("job.daily_inference.trust_updated", count=trust_updated)
+        written = asyncio.run(daily_infer())
         pipeline_job_success.labels(job_name=_JOB).inc()
         pipeline_job_last_success.labels(job_name=_JOB).set(time.time())
-        logger.info("job.daily_inference.complete")
+        logger.info("job.daily_inference.complete", written=written)
     except Exception:
         pipeline_job_failure.labels(job_name=_JOB).inc()
         raise

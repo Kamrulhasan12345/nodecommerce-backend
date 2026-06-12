@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NodeCommerce Intelligence</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; overflow: hidden; height: 100vh; }
+
+/* Top bar */
+.topbar { background: #1e293b; border-bottom: 1px solid #334155; padding: 12px 24px; display: flex; align-items: center; gap: 24px; height: 60px; z-index: 1000; position: relative; }
+.topbar h1 { font-size: 18px; font-weight: 700; color: #f1f5f9; }
+.topbar h1 span { color: #38bdf8; }
+.topbar .subtitle { color: #64748b; font-size: 12px; margin-left: -12px; }
+.topbar .spacer { flex: 1; }
+.topbar select { background: #0f172a; border: 1px solid #334155; color: #e2e8f0; padding: 8px 16px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.topbar select:focus { outline: none; border-color: #38bdf8; }
+.topbar .status { font-size: 12px; color: #64748b; display: flex; align-items: center; gap: 6px; }
+.topbar .status .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.topbar .status .dot.online { background: #22c55e; }
+.topbar .status .dot.offline { background: #ef4444; }
+.topbar .risk-metric { font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 8px; background: #7f1d1d; color: #fca5a5; white-space: nowrap; }
+
+/* Map container */
+#map { position: absolute; top: 60px; left: 0; right: 0; bottom: 0; z-index: 1; }
+
+/* Side panel */
+#side-panel { position: absolute; top: 60px; right: -480px; width: 480px; max-width: 100%; height: calc(100vh - 60px); background: #1e293b; border-left: 1px solid #334155; z-index: 1000; transition: right 0.3s ease; overflow-y: auto; padding: 24px; }
+#side-panel.open { right: 0; }
+#side-panel .close-btn { position: absolute; top: 16px; right: 16px; background: none; border: none; color: #64748b; font-size: 24px; cursor: pointer; padding: 4px 8px; border-radius: 6px; }
+#side-panel .close-btn:hover { background: #334155; color: #f1f5f9; }
+#side-panel .panel-header { margin-bottom: 20px; }
+#side-panel .panel-header h2 { font-size: 20px; color: #f1f5f9; }
+#side-panel .panel-header .district { color: #64748b; font-size: 14px; }
+#side-panel .panel-header .deficit-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-top: 8px; }
+#side-panel .panel-header .deficit-badge.surplus { background: #065f46; color: #6ee7b7; }
+#side-panel .panel-header .deficit-badge.shortage { background: #7f1d1d; color: #fca5a5; }
+#side-panel .panel-header .deficit-badge.neutral { background: #334155; color: #94a3b8; }
+
+/* Summary metrics */
+.summary-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.summary-metric { background: #0f172a; border-radius: 8px; padding: 12px; text-align: center; }
+.summary-metric .val { font-size: 18px; font-weight: 700; color: #f1f5f9; }
+.summary-metric .lab { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+/* Inventory table */
+#side-panel .inv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#side-panel .inv-table th { text-align: left; padding: 8px 6px; color: #64748b; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #334155; }
+#side-panel .inv-table td { padding: 10px 6px; border-bottom: 1px solid #1e293b; }
+#side-panel .inv-table tr:hover td { background: rgba(56, 189, 248, 0.05); }
+.risk-high { color: #fca5a5; font-weight: 600; }
+.risk-low { color: #6ee7b7; }
+.events-tag { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; background: #334155; color: #94a3b8; margin: 1px; }
+.model-info { font-size: 11px; color: #475569; margin-top: 4px; }
+
+/* Legend */
+.legend { position: absolute; bottom: 30px; left: 24px; background: rgba(30, 41, 59, 0.9); border: 1px solid #334155; border-radius: 8px; padding: 12px 16px; z-index: 1000; font-size: 12px; backdrop-filter: blur(8px); }
+.legend-item { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.legend-dot { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255,255,255,0.1); }
+
+/* Loading / error overlays */
+.loading-overlay { position: absolute; top: 60px; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.8); z-index: 500; }
+.spinner { width: 40px; height: 40px; border: 3px solid #334155; border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Popups */
+.leaflet-popup-content-wrapper { background: #1e293b !important; color: #e2e8f0 !important; border: 1px solid #334155; border-radius: 8px !important; box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important; }
+.leaflet-popup-tip { background: #1e293b !important; border: 1px solid #334155; }
+.leaflet-popup-content { margin: 12px 16px !important; font-size: 13px; }
+.popup-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.popup-metric { display: flex; justify-content: space-between; padding: 3px 0; }
+.popup-metric .label { color: #64748b; }
+.popup-metric .value { font-weight: 600; }
+
+@media (max-width: 768px) {
+  #side-panel { width: 100%; }
+  .summary-metrics { grid-template-columns: repeat(3, 1fr); }
+  .topbar .subtitle { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>Node<span>Commerce</span></h1>
+  <span class="subtitle">Demand Intelligence</span>
+  <div class="spacer"></div>
+  <select id="product-select"></select>
+  <div class="risk-metric" id="risk-metric">Loading...</div>
+  <div class="status" id="pipeline-status">
+    <span class="dot offline"></span>
+    <span id="status-text">Loading...</span>
+  </div>
+</div>
+
+<div id="loading-overlay" class="loading-overlay">
+  <div class="spinner"></div>
+</div>
+
+<div id="map"></div>
+
+<div id="side-panel">
+  <button class="close-btn" onclick="closePanel()">✕</button>
+  <div id="panel-content">
+    <div class="panel-header">
+      <h2 id="panel-name">—</h2>
+      <div class="district" id="panel-district"></div>
+      <div id="panel-badge"></div>
+    </div>
+    <div class="summary-metrics">
+      <div class="summary-metric">
+        <div class="val" id="panel-total-stock">—</div>
+        <div class="lab">Total Stock</div>
+      </div>
+      <div class="summary-metric">
+        <div class="val" id="panel-forecast">—</div>
+        <div class="lab">Forecast P50</div>
+      </div>
+      <div class="summary-metric">
+        <div class="val" id="panel-at-risk">—</div>
+        <div class="lab">At Risk</div>
+      </div>
+    </div>
+    <div id="panel-explain" style="margin:12px 0"></div>
+    <div id="panel-table"><p style="color:#64748b;text-align:center;padding:20px">Loading inventory...</p></div>
+    <div id="panel-events" class="model-info" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="legend" id="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:#991B1B"></span> Severe shortage</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#DC2626"></span> Shortage</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#FB923C"></span> Mild shortage</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#A3E635"></span> Mild surplus</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#22C55E"></span> Surplus</div>
+  <div class="legend-item"><span class="legend-dot" style="background:#059669"></span> High surplus</div>
+  <div class="legend-item" style="margin-top:6px;color:#475569">Click any upazila for details</div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ─── State ──────────────────────────────────────────────────────────────
+const API = '/api/v1/dashboard';
+let map, markers = {}, districtData = {}, upazilaData = [];
+let activeUpazilaId = null;
+let upazilaCoordMap = {};
+
+// Normalize district names from DB to districts.json keys (fallback only)
+const NAME_MAP = {
+  'Barishal': 'Barisal',
+  'Chapai Nawabganj': 'Nawabganj',
+  "Cox's Bazar": 'Coxs_Bazar',
+  'Cumilla': 'Comilla',
+  'Jashore': 'Jessore',
+  'Moulvibazar': 'Maulvibazar',
+  'Netrokona': 'Netrakona',
+  'Chattogram': 'Chittagong',
+};
+
+// ─── Helpers ────────────────────────────────────────────────────────────
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+  return r.json();
+}
+
+function getColor(surplus) {
+  if (surplus === null || surplus === undefined) return '#4B5563';
+  if (surplus < -5000) return '#991B1B';
+  if (surplus < -1000) return '#DC2626';
+  if (surplus < 0) return '#FB923C';
+  if (surplus < 1000) return '#A3E635';
+  if (surplus < 5000) return '#22C55E';
+  return '#059669';
+}
+
+function getRadius(surplus) {
+  const abs = Math.abs(surplus || 0);
+  if (abs === 0) return 6;
+  return Math.min(Math.max(Math.sqrt(abs) * 1.2, 6), 30);
+}
+
+function formatNum(n) {
+  if (n === null || n === undefined) return '—';
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'k';
+  return Math.round(n).toLocaleString();
+}
+
+function ago(dateStr) {
+  if (!dateStr) return '—';
+  const d = new Date(dateStr);
+  const seconds = Math.floor((Date.now() - d) / 1000);
+  if (seconds < 60) return 'just now';
+  if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
+  if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
+  return Math.floor(seconds / 86400) + 'd ago';
+}
+
+// ─── Load real upazila coordinates ──────────────────────────────────────
+async function loadUpazilaCoords() {
+  const raw = await fetchJSON('/static/data/upazilas.json');
+  raw.forEach(u => {
+    const key = u.district + '|' + u.name;
+    upazilaCoordMap[key] = { lat: u.lat, lng: u.lng };
+  });
+}
+
+// ─── Assign coords: real lookup with district-center fallback ────────────
+function assignCoords(upazilas, districts) {
+  const distMap = {};
+  districts.forEach(d => { distMap[d.id] = d; });
+
+  return upazilas.map((u, idx) => {
+    const coord = upazilaCoordMap[u.district + '|' + u.name];
+    if (coord) return { ...u, lat: coord.lat, lng: coord.lng };
+
+    // Fallback: deterministic scatter from district center
+    const raw = u.district || u.district_id;
+    const distKey = NAME_MAP[raw] || raw;
+    const dist = distMap[distKey];
+    if (!dist) return { ...u, lat: 23.7, lng: 90.35 };
+
+    let hash = 0;
+    for (let i = 0; i < u.upazila_id.length; i++) {
+      hash = ((hash << 5) - hash) + u.upazila_id.charCodeAt(i);
+      hash = hash & hash;
+    }
+    const seed = Math.abs(hash) / 2147483647;
+    const radius = 0.03 + seed * 0.10;
+    const angle = seed * 2 * Math.PI + idx * 0.5;
+    return {
+      ...u,
+      lat: dist.lat + Math.cos(angle) * radius,
+      lng: dist.lng + Math.sin(angle) * radius,
+    };
+  });
+}
+
+// ─── Map rendering ──────────────────────────────────────────────────────
+function renderMap(data) {
+  if (!map) {
+    map = L.map('map', { zoomControl: true, attributionControl: false })
+      .setView([23.7, 90.35], 7);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>, &copy; CartoDB',
+      maxZoom: 10,
+    }).addTo(map);
+  }
+
+  // Remove old markers
+  Object.values(markers).forEach(m => map.removeLayer(m));
+  markers = {};
+
+  upazilaData = data;
+
+  data.forEach(u => {
+    const color = getColor(u.surplus_deficit);
+    const radius = getRadius(u.surplus_deficit);
+    const marker = L.circleMarker([u.lat, u.lng], {
+      radius,
+      color: '#fff',
+      weight: 1,
+      fillColor: color,
+      fillOpacity: 0.85,
+    }).addTo(map);
+
+    marker.bindPopup(`
+      <div class="popup-name">${u.name}</div>
+      <div class="popup-metric"><span class="label">District</span><span>${u.district}</span></div>
+      <div class="popup-metric"><span class="label">Forecast P50</span><span class="value">${formatNum(u.F_P50)}</span></div>
+      <div class="popup-metric"><span class="label">Stock</span><span class="value">${formatNum(u.current_stock)}</span></div>
+      <div class="popup-metric"><span class="label">Surplus/Deficit</span><span class="value" style="color:${color === '#BDBDBD' ? '#94a3b8' : color}">${formatNum(u.surplus_deficit)}</span></div>
+      ${u.is_cold_start ? '<div style="color:#fbbf24;font-size:11px;margin-top:4px">⚠ Cold start — limited data</div>' : ''}
+      <div style="margin-top:8px"><a href="#" onclick="openPanel('${u.upazila_id}');return false" style="color:#38bdf8;font-size:12px">→ View inventory</a></div>
+    `);
+
+    marker.on('click', () => openPanel(u.upazila_id));
+    markers[u.upazila_id] = marker;
+  });
+
+  document.getElementById('loading-overlay').style.display = 'none';
+}
+
+// ─── Side panel ─────────────────────────────────────────────────────────
+async function openPanel(upazilaId) {
+  activeUpazilaId = upazilaId;
+  const panel = document.getElementById('side-panel');
+  panel.classList.add('open');
+
+  document.getElementById('panel-name').textContent = 'Loading...';
+  document.getElementById('panel-table').innerHTML = '<p style="color:#64748b;text-align:center;padding:20px">Loading inventory...</p>';
+
+  try {
+    const u = upazilaData.find(x => x.upazila_id === upazilaId);
+    const product = document.getElementById('product-select').value || 'rice';
+    if (u) {
+      document.getElementById('panel-name').textContent = u.name;
+      document.getElementById('panel-district').textContent = u.district;
+
+      const badge = document.getElementById('panel-badge');
+      const sd = u.surplus_deficit;
+      if (sd < 0) {
+        badge.className = 'deficit-badge shortage';
+        badge.innerHTML = '🔴 ' + formatNum(Math.abs(sd)) + ' deficit';
+      } else if (sd > 0) {
+        badge.className = 'deficit-badge surplus';
+        badge.innerHTML = '🟢 ' + formatNum(sd) + ' surplus';
+      } else {
+        badge.className = 'deficit-badge neutral';
+        badge.innerHTML = '⚪ Balanced';
+      }
+    }
+
+    const [data, explain] = await Promise.all([
+      fetchJSON(`${API}/upazila/${upazilaId}/inventory`),
+      fetchJSON(`${API}/upazila/${upazilaId}/explain?product_id=${product}`),
+    ]);
+    const inv = data.inventory || [];
+    const summary = data.summary || {};
+
+    document.getElementById('panel-total-stock').textContent = formatNum(summary.total_stock);
+    document.getElementById('panel-forecast').textContent = formatNum(summary.total_F_P50);
+    document.getElementById('panel-at-risk').textContent = summary.products_at_risk || 0;
+
+    // Forecast breakdown (SHAP)
+    const comps = explain.components || {};
+    const compKeys = Object.keys(comps);
+    const labels = {
+      baseline: 'Baseline', ts: 'Time Series', upazila: 'Upazila',
+      holiday: 'Holiday', event: 'Events', affinity: 'Affinity',
+      calendar: 'Calendar', agent_adjustment: 'Agent',
+    };
+    if (compKeys.length > 0) {
+      const maxAbs = Math.max(1, ...compKeys.map(k => Math.abs(comps[k].value)));
+      document.getElementById('panel-explain').innerHTML = `
+        <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px;letter-spacing:0.3px;text-transform:uppercase">Forecast Breakdown</div>
+        ${compKeys.map(k => {
+          const c = comps[k];
+          const barPct = Math.abs(c.value) / maxAbs * 100;
+          const isNeg = c.value < 0;
+          return `
+            <div style="display:flex;align-items:center;gap:6px;margin:2px 0;font-size:12px">
+              <span style="width:70px;color:#94a3b8;text-align:right;flex-shrink:0">${labels[k] || k}</span>
+              <span style="width:50px;text-align:right;flex-shrink:0;font-weight:600;color:${isNeg ? '#fca5a5' : '#e2e8f0'}">${formatNum(c.value)}</span>
+              <div style="flex:1;height:8px;background:#1e293b;border-radius:4px;overflow:hidden">
+                <div style="width:${barPct}%;height:100%;border-radius:4px;background:${isNeg ? '#dc2626' : '#38bdf8'};opacity:0.8"></div>
+              </div>
+              <span style="width:36px;text-align:right;color:#64748b;font-size:11px">${c.pct}%</span>
+            </div>`;
+        }).join('')}
+        <div style="display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid #334155;font-size:12px">
+          <span style="width:70px;color:#94a3b8;text-align:right;flex-shrink:0">P50</span>
+          <span style="font-weight:700;color:#f1f5f9">${formatNum(explain.F_P50)}</span>
+        </div>
+      `;
+    }
+
+    // Events
+    const events = u && u.active_events;
+    if (events && events.length > 0) {
+      const evStr = Array.isArray(events) ? events.join(', ') : String(events);
+      document.getElementById('panel-events').innerHTML = `<span style="font-size:12px">🌊 Active events: ${evStr}</span>`;
+    } else {
+      document.getElementById('panel-events').innerHTML = '';
+    }
+
+    if (inv.length === 0) {
+      document.getElementById('panel-table').innerHTML = '<p style="color:#64748b;text-align:center;padding:20px">No inventory data for this upazila</p>';
+    } else {
+      document.getElementById('panel-table').innerHTML = `
+        <table class="inv-table">
+          <tr><th>Product</th><th style="text-align:right">Stock</th><th style="text-align:right">Forecast</th><th style="text-align:center">Risk</th></tr>
+          ${inv.map(i => `
+            <tr>
+              <td>
+                <div style="font-weight:600">${i.product_name || i.product_id}</div>
+                <div style="font-size:11px;color:#64748b">${i.stockout_days ? i.stockout_days + ' days cover' : '—'}</div>
+              </td>
+              <td style="text-align:right">
+                <div>${formatNum(i.current_stock)}</div>
+                <div style="font-size:11px;color:#64748b">${i.stockout_days ? i.stockout_days + ' days cover' : '—'}</div>
+              </td>
+              <td style="text-align:right">
+                <div>${formatNum(i.F_P50)}</div>
+                <div style="font-size:11px;color:#64748b">P75: ${formatNum(i.F_P75)}</div>
+              </td>
+              <td style="text-align:center">
+                <span class="${i.stockout_risk === 'high' ? 'risk-high' : 'risk-low'}">
+                  ${i.stockout_risk === 'high' ? '🔴' : '🟢'} ${i.stockout_risk}
+                </span>
+              </td>
+            </tr>
+          `).join('')}
+        </table>
+      `;
+    }
+  } catch (e) {
+    document.getElementById('panel-table').innerHTML = `<p style="color:#fca5a5;text-align:center;padding:20px">Error: ${e.message}</p>`;
+  }
+}
+
+function closePanel() {
+  document.getElementById('side-panel').classList.remove('open');
+  activeUpazilaId = null;
+}
+
+// ─── Product selector ───────────────────────────────────────────────────
+async function loadProducts() {
+  const sel = document.getElementById('product-select');
+  try {
+    const data = await fetchJSON(`${API}/products`);
+    data.products.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.product_id;
+      opt.textContent = p.name;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', () => {
+      closePanel();
+      loadMap();
+    });
+    await loadMap();
+  } catch (e) {
+    document.getElementById('loading-overlay').innerHTML = `<p style="color:#fca5a5">Failed to load products: ${e.message}</p>`;
+  }
+}
+
+// ─── Map data ───────────────────────────────────────────────────────────
+async function loadMap() {
+  document.getElementById('loading-overlay').style.display = 'flex';
+  try {
+    const product = document.getElementById('product-select').value || 'rice';
+    const [mapData, districts] = await Promise.all([
+      fetchJSON(`${API}/map?product_id=${product}`),
+      fetchJSON('/static/data/districts.json'),
+    ]);
+    districtData = {};
+    districts.forEach(d => { districtData[d.id] = d; });
+
+    const withCoords = assignCoords(mapData, districts);
+    renderMap(withCoords);
+
+    // Pipeline status & business metrics
+    try {
+      const [summary, biz] = await Promise.all([
+        fetchJSON('/dashboard/summary'),
+        fetchJSON(`${API}/business-metrics`),
+      ]);
+      const pipelineEl = document.getElementById('pipeline-status');
+      const inference = summary.pipeline_status.find(p => p.job_name === 'daily_inference');
+      if (inference && inference.age_hours !== null) {
+        document.querySelector('#pipeline-status .dot').className = 'dot online';
+        document.getElementById('status-text').textContent = `Pipeline: ${ago(inference.last_run)}, ${inference.age_hours < 2 ? '✅' : ''}`;
+      }
+      document.getElementById('risk-metric').textContent = biz.label_short;
+    } catch (_) {}
+  } catch (e) {
+    document.getElementById('loading-overlay').innerHTML = `<p style="color:#fca5a5">Failed to load map: ${e.message}</p>`;
+  }
+}
+
+// ─── Init ───────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadUpazilaCoords();
+  loadProducts();
+  // Close panel on Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+});
+</script>
+</body>
+</html>

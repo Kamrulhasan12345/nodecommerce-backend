@@ -1,3 +1,10 @@
+# ⚠️ BROKEN — do NOT enable until fixed.
+# Renames v3 columns to v2 names before passing to monitoring functions:
+#   r.upazila_id → "node_id"  (monitoring expects "upazila_id")
+#   r.period      → "date"    (monitoring expects "period")
+#   features: {}  ← FeatureStore has no features blob
+# validate_feature_store() will KeyError on df["upazila_id"].
+
 from datetime import datetime, timedelta
 
 from airflow import DAG
@@ -28,12 +35,12 @@ def run_data_quality() -> None:
             )).scalars().all()
 
         fs_df = pd.DataFrame([{
-            "node_id": r.node_id, "product_id": r.product_id,
-            "date": r.date, "features": r.features,
+            "node_id": r.upazila_id, "product_id": r.product_id,
+            "date": r.period, "features": {},
         } for r in fs_rows])
         df_df = pd.DataFrame([{
-            "node_id": r.node_id, "product_id": r.product_id,
-            "date": r.forecast_date, "p90_final": r.p90_final,
+            "node_id": r.upazila_id, "product_id": r.product_id,
+            "date": r.period, "F_P90": r.F_P90,
         } for r in df_rows])
         rs_df = pd.DataFrame([{
             "node_id": r.node_id, "product_id": r.product_id,

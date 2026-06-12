@@ -3,7 +3,7 @@
 These tests use mocked LLM responses and scrapers.
 """
 
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -17,19 +17,19 @@ async def test_central_agent_builds_and_runs():
         patch("agents.central.agent.preprocess", return_value=[]),
         patch("agents.central.agent.ltm_lookup_similar", return_value=[]),
         patch("agents.central.agent.detect_spikes", return_value=[]),
-        patch("agents.central.agent.record_spikes", return_value=[]),
         patch("agents.central.agent.stm_set"),
         patch("agents.central.agent.ltm_log_scraper_run"),
         patch("agents.central.agent.ltm_log_research_run"),
         patch("agents.central.agent.write_central_findings", return_value=[]),
-        patch("agents.central.agent.write_central_multiplier"),
-        patch("agents.central.agent.write_ekg_event"),
+        patch("agents.central.agent.write_active_event"),
         patch("monitoring.metrics.agent_run_total"),
         patch("monitoring.metrics.agent_run_duration"),
         patch("monitoring.metrics.agent_tokens_used"),
     ):
+        mock_response = MagicMock()
+        mock_response.content = "[]"
         mock_instance = AsyncMock()
-        mock_instance.content = "Analysis complete for all findings."
+        mock_instance.ainvoke.return_value = mock_response
         mock_llm.return_value = mock_instance
 
         from agents.central.agent import run_central_agent
@@ -60,19 +60,19 @@ async def test_central_agent_with_spikes():
         patch("agents.central.agent.preprocess", return_value=[]),
         patch("agents.central.agent.ltm_lookup_similar", return_value=[]),
         patch("agents.central.agent.detect_spikes", return_value=[{"event_node_id": "test", "z_score": 4.5}]),
-        patch("agents.central.agent.record_spikes", return_value=["retrigger-1"]),
         patch("agents.central.agent.stm_set"),
         patch("agents.central.agent.ltm_log_scraper_run"),
         patch("agents.central.agent.ltm_log_research_run"),
         patch("agents.central.agent.write_central_findings", return_value=[]),
-        patch("agents.central.agent.write_central_multiplier"),
-        patch("agents.central.agent.write_ekg_event"),
+        patch("agents.central.agent.write_active_event"),
         patch("monitoring.metrics.agent_run_total"),
         patch("monitoring.metrics.agent_run_duration"),
         patch("monitoring.metrics.agent_tokens_used"),
     ):
+        mock_response = MagicMock()
+        mock_response.content = "[]"
         mock_instance = AsyncMock()
-        mock_instance.content = "Spikes detected and analyzed."
+        mock_instance.ainvoke.return_value = mock_response
         mock_llm.return_value = mock_instance
 
         from agents.central.agent import run_central_agent

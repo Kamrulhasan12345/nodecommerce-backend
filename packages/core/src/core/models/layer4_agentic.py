@@ -1,4 +1,6 @@
-from sqlalchemy import Column, DateTime, Float, String
+from datetime import datetime
+
+from sqlalchemy import Column, DateTime, Float, Integer, JSON, String
 
 from .layer1_raw import Base
 
@@ -17,9 +19,14 @@ class LocalSignal(Base):
     __tablename__ = 'local_signals'
     signal_id = Column(String, primary_key=True)
     request_id = Column(String, nullable=False)
-    proposed_multiplier = Column(Float, nullable=False)
-    approved_multiplier = Column(Float, nullable=True)
+    upazila_id = Column(String, nullable=False)
+    product_id = Column(String, nullable=False)
     guardrail_status = Column(String, nullable=False)
+    features = Column(JSON, default=dict)
+    n_resellers = Column(Integer, default=0)
+    aggregation_date = Column(DateTime, nullable=False)
+    period = Column(String, nullable=False)
+    logged_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
 class LocalGuardrailLog(Base):
     __tablename__ = 'local_guardrail_logs'

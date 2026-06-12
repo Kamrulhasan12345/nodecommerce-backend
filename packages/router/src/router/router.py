@@ -4,12 +4,12 @@ from enum import Enum
 import structlog
 from core.db import get_session
 from core.models import (
-    AdjustedLocalForecast,
+    AgentSignal,
+    DemandForecast,
     FastPathLog,
     FulfillmentQueue,
     HitlEscalation,
     InventoryState,
-    MacroForecast,
     Node,
 )
 from sqlalchemy import select
@@ -66,7 +66,7 @@ class Router:
                 session.add(FastPathLog(
                     queue_id=item.queue_id,
                     decision="DEFERRED",
-                    rationale="macro coverage sufficient",
+                    rationale="forecast coverage sufficient",
                 ))
                 item.status = "deferred"
 
@@ -116,13 +116,13 @@ class Router:
             return True
         if item.priority >= 6:
             result = await session.execute(
-                select(AdjustedLocalForecast).where(
-                    AdjustedLocalForecast.node_id == item.node_id,
-                    AdjustedLocalForecast.product_id == item.product_id,
-                )
+                select(AgentSignal).where(
+                    AgentSignal.upazila_id == item.node_id,
+                    AgentSignal.product_id == item.product_id,
+                ).limit(1)
             )
-            adj = result.scalar_one_or_none()
-            if not adj or not adj.macro_collision_checked:
+            signal = result.scalar_one_or_none()
+            if not signal:
                 return True
         return False
 
@@ -131,13 +131,13 @@ class Router:
             select(Node).where(Node.node_id == item.node_id)
         )
         node = node_result.scalar_one_or_none()
-        if not node or not node.district:
+        if not node or not node.district_id:
             return False
         mf_result = await session.execute(
-            select(MacroForecast).where(
-                MacroForecast.district_id == node.district,
-                MacroForecast.product_id == item.product_id,
-                MacroForecast.p90_macro > 0,
+            select(DemandForecast).where(
+                DemandForecast.upazila_id == item.node_id,
+                DemandForecast.product_id == item.product_id,
+                DemandForecast.F_P50 > 0,
             ).limit(1)
         )
         return mf_result.scalar_one_or_none() is not None

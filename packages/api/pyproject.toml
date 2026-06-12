@@ -9,6 +9,7 @@ dependencies = [
     "agents",
     "router",
     "aco",
+    "monitoring",
     "fastapi>=0.111",
     "uvicorn[standard]>=0.29",
     "pydantic>=2.7",

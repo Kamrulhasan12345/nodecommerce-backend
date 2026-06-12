@@ -1,4 +1,5 @@
 """Main pipeline orchestrator for the feature store."""
+
 import asyncio
 
 import pandas as pd
@@ -18,16 +19,14 @@ logger = structlog.get_logger()
 async def fetch_transactions() -> pd.DataFrame:
     async with get_session() as session:
         query = select(
-            Transaction.seller_node_id.label("node_id"),
+            Transaction.from_node_id.label("node_id"),
             Transaction.product_id,
             Transaction.txn_date.label("date"),
             Transaction.quantity.label("qty"),
         )
         result = await session.execute(query)
-        rows = result.fetchall()
-    return pd.DataFrame(
-        [dict(r._mapping) for r in rows], columns=["node_id", "product_id", "date", "qty"]
-    )
+
+    return pd.DataFrame(result.mappings().all())
 
 
 async def run_feature_pipeline():

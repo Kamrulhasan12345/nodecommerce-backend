@@ -1,4 +1,4 @@
-from .fast_path import auto_fulfill, check_local_stock, check_macro_coverage, defer
+from .fast_path import auto_fulfill, check_forecast_coverage, check_local_stock, defer
 from .hitl import approve, escalate, get_open_escalations, reject
 from .queue import (
     create_queue_item,
@@ -12,7 +12,7 @@ from .router import Router
 __all__ = [
     "Router",
     "check_local_stock",
-    "check_macro_coverage",
+    "check_forecast_coverage",
     "auto_fulfill",
     "defer",
     "escalate",

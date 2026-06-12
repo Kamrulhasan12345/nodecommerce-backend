@@ -1,0 +1,36 @@
+product_id,name,category,base_price,holding_cost,unit,seasonality_flag,product_type,is_active,launch_date
+PROD-001,Miniket Rice (Premium),rice,65.0,2.5,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-002,Coarse Rice (Common),rice,45.0,1.5,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-003,Nazirshail Rice,rice,80.0,3.0,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-004,Soybean Oil (Bottle),oil,180.0,5.0,litre,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-005,Mustard Oil,oil,220.0,6.0,litre,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-006,Paalm Oiil (Loosee),oil,130.0,3.0,litre,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-007,Masur Dal (Red Lentil),pulse,120.0,2.0,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-008,Chhola (Chickpea),pulse,90.0,1.5,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-009,Mug Dal (Mung Bean),pulse,140.0,2.0,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-010,White Sugar,sugar,110.0,1.0,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-011,Iodised Salt,salt,25.0,0.5,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-012,Tea (Local Leaf),beverage,160.0,4.0,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-013,Tea (Premium CTC),beverage,350.0,6.0,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-014,Turmeric Powder,spice,240.0,3.0,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-015,Chilli Powder,spice,280.0,3.0,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-016,Cumin Seed (Jira),spice,450.0,5.0,kg,True,grocery,True,2024-06-07T11:32:26.656475
+PROD-017,Atta (Whole Wheat Flour),flour,55.0,1.5,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-018,Maida (White Flour),flour,60.0,1.5,kg,False,grocery,True,2024-06-07T11:32:26.656475
+PROD-019,Laundry Soap (Bar),household,55.0,3.0,piece,False,household,True,2024-06-07T11:32:26.656475
+PROD-020,Detergent Powder (1kg),household,140.0,4.0,kg,False,household,True,2024-06-07T11:32:26.656475
+PROD-021,Mosquito Coil (10-pack),household,45.0,5.0,pack,True,household,True,2024-06-07T11:32:26.656475
+PROD-022,Biscuits (Local Brand),snack,25.0,2.0,pack,,snack,True,2024-06-07T11:32:26.656475
+PROD-023,Chanachur (Spicy Mix),snack,30.0,2.0,pack,,snack,True,2024-06-07T11:32:26.656475
+PROD-024,Ruti Bread (Sliced),snack,30.0,3.0,pack,False,snack,True,2024-06-07T11:32:26.656475
+PROD-025,Soft Drink (Local),beverage,25.0,5.0,bottle,False,beverage,True,2024-06-07T11:32:26.656475
+PROD-026,Mango Juice (Tetrapack),beverage,35.0,4.0,pack,True,beverage,True,2024-06-07T11:32:26.656475
+PROD-027,Energy Drink (Can),beverage,60.0,6.0,can,,beverage,True,2024-06-07T11:32:26.656475
+PROD-028,Candle (12-pack),household,40.0,6.0,pack,False,household,True,2024-06-07T11:32:26.656475
+PROD-029,Matchbox,household,5.0,2.0,piece,False,household,True,2024-06-07T11:32:26.656475
+PROD-030,"Battery (D-size, 2-pack)",electronics,60.0,8.0,pack,False,electronics,True,2024-06-07T11:32:26.656475
+PROD-031,Fortified Rice (Vitamin+),rice,90.0,3.0,kg,True,grocery,True,2024-12-04T11:32:26.656475
+PROD-032,Jute-based Snack Pack,snack,35.0,2.5,pack,False,snack,True,2025-05-13T11:32:26.656475
+PROD-033,Solar Lantern (Basic),electronics,450.0,15.0,piece,False,electronics,True,2025-07-12T11:32:26.656475
+PROD-034,Hand Sanitizer (500ml),household,150.0,5.0,bottle,False,household,True,2025-02-12T11:32:26.656475
+PROD-035,Organic Moong Dal (Premium),pulse,200.0,3.5,kg,False,grocery,True,2025-08-31T11:32:26.656475

@@ -1,3 +1,8 @@
+# ⚠️ BROKEN — do NOT enable until fixed.
+# Import error: `core.models.layer6_execution` doesn't exist (should be layer6_aco).
+# Even if fixed, this cleans up v2 ACO tables (FulfillmentQueue, InventoryReservation)
+# which v3 pipeline never writes to. v3 cleanup of stale forecasts/features not implemented.
+
 from datetime import datetime, timedelta
 
 from airflow import DAG
